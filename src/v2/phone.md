@@ -27,3 +27,26 @@ console.log('p.mask()', p.mask())         // -> '11 912345678'
 const fake = Phone.fake()
 console.log('Phone.fake()', fake.toString())
 ```
+
+## Formato aceito
+
+| Tipo | Formato | Regra |
+| --- | --- | --- |
+| Fixo (STFC/SCM) | DDD + 8 dígitos | O primeiro dígito do número deve ser de `2` a `6`. |
+| Celular (SMP) | DDD + 9 dígitos | O número deve começar com `9`. |
+
+O DDI `+55` é opcional, e o DDD precisa existir na lista de códigos nacionais do Brasil.
+
+```js
+isPhone('(21) 2345-6789'); // -> true  (fixo iniciado em 2)
+isPhone('(11) 5555-1234'); // -> true  (fixo iniciado em 5)
+isPhone('(84) 3331-1454'); // -> true
+isPhone('(11) 7555-1234'); // -> false (7 é reserva técnica para fixos)
+```
+
+## Referência
+
+A faixa de dígitos de números fixos segue a regulamentação da Anatel:
+
+- [Resolução Anatel nº 749/2022 (Regulamento de Numeração)](https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749), art. 11, inciso I, alínea "a": o identificador de serviço N8 de "2" a "6" é destinado ao Serviço Telefônico Fixo Comutado (STFC) e ao Serviço de Comunicação Multimídia (SCM). Os demais dígitos são reserva técnica.
+- Mesma resolução, art. 12, inciso I: o identificador N9 "7", "8" e "9" é destinado ao Serviço Móvel Pessoal (SMP). A validação atual aceita apenas o `9`, que é o utilizado na prática.
