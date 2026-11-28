@@ -2,12 +2,22 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/:version(v1|v2)/",
-      "destination": "/:version",
+      "source": "/v2",
+      "destination": "/v2/install",
       "permanent": true
     },
     {
-      "source": "/:slug((?!v1(?:/|$)|v2(?:/|$)|404$|test-icon$|markdown-examples$|api-examples$)[A-Za-z0-9_/-]+)",
+      "source": "/v2/",
+      "destination": "/v2/install",
+      "permanent": true
+    },
+    {
+      "source": "/v1/",
+      "destination": "/v1",
+      "permanent": true
+    },
+    {
+      "source": "/:slug((?!v1(?:/|$)|v2(?:/|$)|blog(?:/|$)|404$)[A-Za-z0-9_/-]+)",
       "destination": "/v2/:slug",
       "permanent": true
     }
