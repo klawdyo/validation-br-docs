@@ -1,61 +1,17 @@
 ---
-# https://vitepress.dev/reference/default-theme-home-page
 layout: home
-
-hero:
-  name: "validation-br"
-  text: "Valide documentos brasileiros sem reinventar a roda."
-  tagline: CPF, CNPJ alfanumérico, CNH, PIS/PASEP, Boleto, Chave Pix, Título de Eleitor, RENAVAM, processos judiciais e mais — Value Objects imutáveis, ofuscação LGPD, Standard Schema v1 e zero dependências.
-  actions:
-    - theme: brand
-      text: v2.2.0 (current)
-      link: /v2/install
-    - theme: alt
-      text: Ver validadores
-      link: '#o-que-valida'
-    - theme: alt
-      text: Standard Schema v1
-      link: /v2/standard-schema/
-    - theme: alt
-      text: v1.6.4 (legacy)
-      link: /v1
-
-features:
-  - icon: ⚡
-    title: Standard Schema (v1)
-    details: Suporte nativo via validation-br/standard-schema para TanStack Form, tRPC, Hono, React Hook Form e VeeValidate — sem adapters.
-    link: /v2/standard-schema/
-  - icon: 🥇
-    title: CNPJ alfanumérico
-    details: A primeira biblioteca do Brasil a implementar o novo formato de CNPJ com letras e números (2026).
-    link: /v2/cnpj
-  - icon: 🧱
-    title: Value Objects imutáveis
-    details: Única biblioteca modelada como Value Objects imutáveis — validação no construtor, .value, .mask() e .redact().
-    link: /v2/value-object
-  - icon: 🔒
-    title: Ofuscação LGPD (.redact())
-    details: Única biblioteca com ofuscação nativa em todos os 21 documentos para privacidade, logs e exibição segura.
-    link: /v2/redact
-  - icon: 🎭
-    title: Dados fake para testes
-    details: "CPF.fake(), CNPJ.fake({ alphanumeric: true }) e todos os documentos prontos para seeds e testes automatizados."
-    link: /v2/fake
-  - icon: 🔷
-    title: 100% TypeScript + ESM & CJS
-    details: Tipagem ponta a ponta sem @types extras e dual build nativo para ES Modules e CommonJS em Node.js e browser.
-    link: /v2/install
-  - icon: ✅
-    title: 100% de cobertura de testes
-    details: Todos os validadores, dígitos verificadores, máscaras, ofuscações e casos de borda garantidos por testes automatizados.
-    link: /v2/install
-  - icon: 🧰
-    title: API flexível + 16 integrações
-    details: Use funções isX, Value Objects ou Standard Schema com Zod, Valibot, ArkType, TypeBox, AJV, VineJS e mais.
-    link: /v2/integrations/
+title: validation-br — Valide documentos brasileiros em JavaScript e TypeScript
+description: Biblioteca TypeScript com zero dependências para validar, mascarar, ofuscar (LGPD) e gerar dados fake de 21 documentos brasileiros (CPF, CNPJ alfanumérico, CNH, Pix, Boleto, RENAVAM, NUP-17 e mais), com Value Objects imutáveis e Standard Schema v1.
 ---
 
-<HomeSection eyebrow="Em ação" title="Simples assim">
+<HomeHero />
+
+<HomeCapabilities />
+
+<HomeSection title="API consistente">
+  <template #description>
+    Use funções booleanas rápidas, <strong>Value Objects</strong> imutáveis com <code>.mask()</code> e <code>.redact()</code>, ou integre diretamente via <a href="/v2/standard-schema/">Standard Schema v1</a>.
+  </template>
 
 <HeroCode :code="heroCode" />
 
@@ -64,7 +20,6 @@ features:
 <HomeSection>
 
 <AlphaHighlight
-  eyebrow="Primeira no Brasil"
   title="A primeira biblioteca com suporte ao CNPJ alfanumérico"
   :code="alphaCode"
   link-text="Ver documentação do CNPJ"
@@ -75,7 +30,7 @@ features:
 
 </HomeSection>
 
-<HomeSection eyebrow="Ecossistema" title="Integra com as bibliotecas de validação que você já usa">
+<HomeSection title="Suporte a integração com várias bibliotecas">
   <template #description>
     Use <code>validation-br</code> diretamente com as principais ferramentas de schema e formulários do ecossistema JavaScript/TypeScript — ou sem <em>adapters</em> via <a href="/v2/standard-schema/">Standard Schema v1</a>.
   </template>
@@ -84,27 +39,29 @@ features:
 
 </HomeSection>
 
-<HomeSection eyebrow="O que valida" title="Vinte e um tipos de documento, uma API só" id="o-que-valida">
+<HomeSection title="Exemplos de uso" id="o-que-valida">
 
 <DocGrid initial="cpf" :docs="docsV2" />
 
 </HomeSection>
 
-<HomeSection eyebrow="Blog" title="Últimas do blog">
+<HomeSection title="Últimas do blog">
 
 <BlogList :limit="3" :compact="true" />
 
 </HomeSection>
 
-<div class="vp-doc" style="max-width: 720px; margin: 48px auto 72px; text-align: center;">
-
-## Uma biblioteca JavaScript e TypeScript para Node.js e navegador
-
-`validation-br` é distribuída via [npm](https://npmjs.com/package/validation-br) como pacote **100% TypeScript** com **zero dependências** e **dual build (ESM e CommonJS)**, sem necessidade de `@types` separados. Funciona em projetos Node.js (Express, NestJS, Fastify, Hono, tRPC, AdonisJS), em aplicações front-end com Vite, Next.js, Vue ou React, e em qualquer runtime moderno.
-
-Já usa a versão 1.x? [Veja por que e como migrar para a 2.x →](/v2/migration)
-
-</div>
+<section class="vbr-home-about">
+  <div class="vbr-home-about-inner">
+    <h2>Uma biblioteca JavaScript e TypeScript para Node.js e navegador</h2>
+    <p>
+      <code>validation-br</code> é distribuída via <a href="https://npmjs.com/package/validation-br" target="_blank" rel="noopener">npm</a> como pacote <strong>100% TypeScript</strong> com <strong>zero dependências</strong> e <strong>dual build (ESM e CommonJS)</strong>, sem necessidade de <code>@types</code> separados. Funciona em projetos Node.js (Express, NestJS, Fastify, Hono, tRPC, AdonisJS), em aplicações front-end com Vite, Next.js, Vue ou React, e em qualquer runtime moderno.
+    </p>
+    <p>
+      Já usa a versão 1.x? <a href="/v2/migration">Veja por que e como migrar para a 2.x →</a>
+    </p>
+  </div>
+</section>
 
 <script setup lang="ts">
 const heroCode = `// Modo simples
