@@ -76,11 +76,20 @@ export default defineConfig({
   },
 
   head: [
-    ['link', { rel: 'icon', type: 'image/jpeg', href: '/logo-light.jpg' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700;800&display=swap',
+      },
+    ],
+    ['link', { rel: 'icon', type: 'image/jpeg', href: '/logo-dark.jpg' }],
     ['meta', { name: 'keywords', content: Shared.keywords }],
     ['meta', { name: 'author', content: 'validation-br' }],
     ['meta', { name: 'robots', content: 'index, follow' }],
-    ['meta', { name: 'theme-color', content: '#0d18eb' }],
+    ['meta', { name: 'theme-color', content: '#1D4ED8' }],
     ['link', { rel: 'sitemap', type: 'application/xml', href: '/sitemap.xml' }],
 
     // <meta name="google-adsense-account" content="ca-pub-9643986318610515">
@@ -118,7 +127,6 @@ export default defineConfig({
 
     // https://vitepress.dev/reference/default-theme-config
     nav: [
-      // { text: 'Examples', link: String(useData().page)},
       { text: 'Home', link: '/' },
       { text: 'Blog', link: '/blog/' },
       {
@@ -130,11 +138,7 @@ export default defineConfig({
       },
     ],
 
-    logo: {
-      light: '/logo-light.jpg',
-      dark: '/logo-dark.jpg',
-    },
-
+    logo: '/logo-transparent.png',
 
     sidebar: {
       '/blog/': [],
@@ -156,7 +160,6 @@ export default defineConfig({
         timeZone: 'America/Sao_Paulo'
       }
     },
-
 
     returnToTopLabel: 'Topo',
 

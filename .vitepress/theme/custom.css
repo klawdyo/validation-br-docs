@@ -1,23 +1,36 @@
 @import 'styles.css';
 
-/* Custom styles for version selector */
+/* Base brand tokens alinhados aos diagramas (#1D4ED8) e à logo validation-br */
 :root {
-  --vp-c-brand: #0d18eb;
-  --vp-c-brand-dimm: rgba(100, 108, 255, 0.1);
+  --vp-c-brand: #1d4ed8;
+  --vp-c-brand-1: #1d4ed8;
+  --vp-c-brand-2: #1e40af;
+  --vp-c-brand-3: #1e3a8a;
+  --vp-c-brand-soft: rgba(29, 78, 216, 0.08);
+  --vp-c-brand-dimm: rgba(29, 78, 216, 0.1);
+}
+
+.dark {
+  --vp-c-brand: #60a5fa;
+  --vp-c-brand-1: #60a5fa;
+  --vp-c-brand-2: #3b82f6;
+  --vp-c-brand-3: #2563eb;
+  --vp-c-brand-soft: rgba(96, 165, 250, 0.14);
 }
 
 .VPImage.logo,
 .VPNavBarTitle .logo {
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
 a.VPSocialLink[aria-label="npm"] {
-  color: #CB3837
+  color: #cb3837;
 }
 
 a.VPSocialLink[aria-label="github"] {
-  color: #24292e 
+  color: #24292e;
 }
+
 .dark a.VPSocialLink[aria-label="github"] {
-  color: #FFFFFF
+  color: #ffffff;
 }

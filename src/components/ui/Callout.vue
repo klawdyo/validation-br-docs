@@ -62,9 +62,9 @@ const badgeText = computed(() => props.badge ?? defaultBadges[props.type])
 }
 
 .vp-callout--new {
-  --vp-callout-bg: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(236, 72, 153, 0.12));
-  --vp-callout-border: rgba(139, 92, 246, 0.35);
-  --vp-callout-badge-bg: #7c3aed;
+  --vp-callout-bg: var(--vp-c-brand-soft, rgba(0, 122, 61, 0.08));
+  --vp-callout-border: rgba(0, 122, 61, 0.32);
+  --vp-callout-badge-bg: #007a3d;
 }
 
 .vp-callout--info {
