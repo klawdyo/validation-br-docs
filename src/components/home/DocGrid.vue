@@ -72,7 +72,7 @@ const current = computed(
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-height: 560px;
+  max-height: 480px;
   overflow-y: auto;
   padding-right: 6px;
 }

@@ -33,6 +33,19 @@
   box-shadow: 0 12px 24px -12px rgba(139, 92, 246, 0.4);
 }
 
+/* Garante grid simétrico de 4 colunas × 2 linhas na home para 8 cards */
+@media (min-width: 640px) {
+  .theme-v2 .VPHomeFeatures .items .item {
+    width: 50%;
+  }
+}
+
+@media (min-width: 960px) {
+  .theme-v2 .VPHomeFeatures .items .item {
+    width: 25%;
+  }
+}
+
 .theme-v2 .vp-doc h1 {
   background: var(--v2-gradient);
   -webkit-background-clip: text;
