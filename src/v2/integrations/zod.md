@@ -37,7 +37,37 @@ const schema = z.object({
 schema.parse({ cnpj: '12ABC34501DE35' });
 ```
 
-> Bibliotecas de validação de terceiros só precisam de um predicado booleano — por
-> isso o exemplo usa `isCPF` em vez de `new CPF()`. A API de classes é útil quando
-> você quer o valor normalizado ou uma exceção detalhada, mas para plugar em outra
-> lib de validação `isX` já é a integração completa, e funciona igual na 1.x e na 2.0.
+## Transformando diretamente para Value Object (`CPF`)
+
+Você também pode encadear `.transform()` para receber a instância do [Value Object](/v2/value-object) `CPF` já tipada via `z.infer`:
+
+```ts
+import { z } from 'zod'
+import { isCPF } from 'validation-br'
+import { CPF } from 'validation-br/cpf'
+
+const cpfSchema = z
+  .string()
+  .refine(isCPF, { message: 'CPF inválido' })
+  .transform((value) => new CPF(value))
+
+const userSchema = z.object({
+  cpf: cpfSchema,
+})
+
+type User = z.infer<typeof userSchema>
+
+function run(cpf: string) {
+  const result = userSchema.safeParse({ cpf })
+  if (!result.success) {
+    return { valid: false, message: result.error.issues[0].message }
+  }
+  const user: User = result.data
+  return { valid: true, cpf: user.cpf.value, masked: user.cpf.mask() }
+}
+
+console.log(run('906.259.666-51')) // -> { valid: true, cpf: '90625966651', masked: '906.259.666-51' }
+console.log(run('906.259.666-52')) // -> { valid: false, message: 'CPF inválido' }
+```
+
+> Veja também [todas as integrações](/v2/integrations/).
