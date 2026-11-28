@@ -5,7 +5,7 @@ Este documento define o padrão obrigatório para toda nova postagem publicada n
 ## 1. Arquivos e nomenclatura
 
 - **Artigo Markdown:** `src/blog/<slug-em-kebab-case>.md`
-  - Exemplo: `src/blog/validation-br-2-2-standard-schema-redact.md`
+  - Exemplo: `src/blog/standard-schema-documentos-brasileiros.md`
   - Usar slug curto, descritivo, em minúsculas, sem acentos e com boas palavras-chave de busca.
 - **Imagem de capa:** `src/public/blog/<slug>-cover.png`
   - Referenciada no frontmatter como `cover: /blog/<slug>-cover.png` (usada automaticamente em `og:image` e `twitter:image`).
@@ -20,6 +20,7 @@ Este documento define o padrão obrigatório para toda nova postagem publicada n
   - Marca / confirmação / versão: Verde-Esmeralda `#007A3D` (claro) / `#34D399` (escuro).
   - Selos e detalhes pontuais: Ouro-Fino `#9E6E1A` (claro) / `#E0B354` (escuro).
   - Superfícies claras (quando houver diagramas): `#F4F7FB`, `#EFF6FF`, bordas `#E2E8F0` e texto `#111827`.
+- **Variação entre posts:** a paleta acima é a do site e das interfaces. Nas capas, cada post pode ter cor, estilo de fundo e posição do texto próprios (à esquerda, à direita ou em cartão), para não ficarem todas iguais. O que se mantém é a estrutura (chamada curta, título em duas linhas com a segunda em destaque, subtítulo e chips de código), a tipografia e a área segura.
 - **Tipografia na capa:** `Public Sans` (títulos em peso 700–800) e `JetBrains Mono` (trechos de código, badges e versões).
 
 ## 3. Frontmatter obrigatório
@@ -56,7 +57,7 @@ editLink: false
 
 1. **Abertura:** `<h1>` igual ou equivalente ao `title`, seguido da imagem de capa (`![Descrição acessível](/blog/<slug>-cover.png)`) e 1 parágrafo introdutório que diga logo de início qual problema o artigo resolve.
 2. **Exemplos de código reais:**
-   - Sempre em TypeScript/JavaScript executável, coerente com a versão atual da `validation-br`.
+   - Sempre em TypeScript/JavaScript executável, coerente com a versão da `validation-br` disponível na data do post.
    - **Regra do Standard Schema:** nunca expor `['~standard'].validate(...)` diretamente em exemplos; sempre mostrar o uso real com ferramentas compatíveis (TanStack Form, tRPC, Hono, VeeValidate, etc.).
 3. **SEO natural:** incluir termos que desenvolvedores realmente buscam (ex.: validação de CPF/CNPJ em TypeScript, CNPJ alfanumérico 2026, LGPD, Standard Schema v1, zero dependências) sem repetição artificial.
 4. **Fechamento:** links diretos para a documentação relacionada (`/v2/...`), npm e repositório GitHub.
@@ -64,3 +65,10 @@ editLink: false
 ## 6. Revisão obrigatória com `/humanizer`
 
 - **Antes de finalizar ou commitar qualquer postagem**, executar sempre a skill `/humanizer` sobre o texto completo do artigo para remover marcas de escrita artificial (contrastes "não é X, é Y", fechamentos dramáticos de uma linha, trios forçados, excesso de travessões, rótulos em negrito repetitivos e termos inflados), preservando a precisão técnica e o estilo direto do autor em `pt-BR`.
+
+## 7. Datas de publicação
+
+- As datas das postagens estão em [`CRONOGRAMA_BLOG.md`](CRONOGRAMA_BLOG.md).
+- Não há publicação agendada: nenhum post recebe `date` no futuro. Novos temas são definidos pelo autor.
+- As datas não seguem um intervalo fixo.
+- Um post não deve citar recurso que ainda não tinha sido publicado no npm na data dele, e o código dele precisa funcionar na versão disponível naquela data.
