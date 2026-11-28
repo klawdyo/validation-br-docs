@@ -48,6 +48,7 @@ const pk = new PixKey('user@example.com')
 console.log('pk.value', pk.value)           // -> 'user@example.com'
 console.log('pk.toString()', pk.toString()) // -> 'user@example.com'
 console.log('pk.mask()', pk.mask())         // -> 'user@example.com'
+console.log('pk.redact()', pk.redact())     // -> 'us***r@example.com'
 console.log('PixKey.type', pk.type) // 'email'
 
 // Gerar chaves fake por tipo

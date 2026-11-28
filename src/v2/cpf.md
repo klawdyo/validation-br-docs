@@ -29,6 +29,7 @@ const cpf = new CPF('280.012.389-38');
 cpf.value;        // -> '28001238938'
 cpf.toString();   // -> '28001238938'
 cpf.mask();       // -> '280.012.389-38'
+cpf.redact();     // -> '***.012.389-**'
 
 // Gerar um CPF de exemplo válido
 const exemplo = CPF.fake();

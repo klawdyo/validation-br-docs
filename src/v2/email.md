@@ -14,9 +14,9 @@ Use o validador de e-mail para conferir rapidamente o formato de um endereço, i
 
 ```js
 const e = new Email('user@example.com')
-console.log('e.value', e.value)
-console.log('Email.toString()', e.toString())
-// e.mask() lança exceção — Email não tem máscara
+console.log('e.value', e.value)       // -> 'user@example.com'
+console.log('e.toString()', e.toString()) // -> 'user@example.com'
+console.log('e.redact()', e.redact()) // -> 'us***r@example.com'
 
 const fake = Email.fake()
 console.log('Email.fake()', fake.toString())

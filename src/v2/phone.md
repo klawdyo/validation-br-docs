@@ -23,6 +23,7 @@ const p = new Phone('(11) 91234-5678')
 console.log('p.value', p.value)           // -> '+5511912345678'
 console.log('p.toString()', p.toString()) // -> '+5511912345678'
 console.log('p.mask()', p.mask())         // -> '11 912345678'
+console.log('p.redact()', p.redact())     // -> '+55 11 9****-**78'
 
 const fake = Phone.fake()
 console.log('Phone.fake()', fake.toString())
