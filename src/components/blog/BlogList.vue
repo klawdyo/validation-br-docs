@@ -57,39 +57,46 @@ const visiblePosts = computed(() =>
 }
 
 .bl-card {
-  display: grid;
-  grid-template-columns: minmax(260px, 380px) 1fr;
-  gap: 28px;
-  align-items: center;
-  padding: 20px;
-  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px;
+  border-radius: 14px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.bl-home .bl-card {
+  display: grid;
+  grid-template-columns: minmax(280px, 440px) 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
 .bl-card:hover {
   transform: translateY(-2px);
-  border-color: #8b5cf6;
-  box-shadow: 0 12px 24px -16px rgba(139, 92, 246, 0.45);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 10px 20px -14px rgba(29, 78, 216, 0.3);
 }
 
 .bl-cover-link {
   display: block;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background: var(--vp-c-bg-alt);
+  background: #071318;
+  border: 1px solid var(--vp-c-divider);
 }
 
 .bl-cover {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   display: block;
   border: none !important;
   padding: 0 !important;
   border-radius: 0 !important;
+  background: transparent !important;
 }
 
 .bl-body {
@@ -188,9 +195,15 @@ const visiblePosts = computed(() =>
 }
 
 @media (max-width: 768px) {
-  .bl-card {
-    grid-template-columns: 1fr;
+  .bl-home .bl-card {
+    display: flex;
+    flex-direction: column;
     gap: 18px;
+    padding: 16px;
+  }
+
+  .bl-card {
+    gap: 16px;
     padding: 16px;
   }
 
