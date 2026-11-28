@@ -1,7 +1,7 @@
 <template>
   <div class="ah-band">
     <div class="ah-text">
-      <span class="ah-eyebrow">{{ eyebrow }}</span>
+      <div class="ah-badge">Receita Federal · 2026</div>
       <h2 class="ah-title">{{ title }}</h2>
       <p class="ah-desc"><slot /></p>
       <a v-if="linkHref" :href="linkHref" class="ah-link">
@@ -9,7 +9,7 @@
       </a>
     </div>
     <div class="ah-code">
-      <CodeWindow :code="code" />
+      <CodeWindow :code="code" title="validation-br/cnpj" />
     </div>
   </div>
 </template>
@@ -18,7 +18,7 @@
 import CodeWindow from './CodeWindow.vue'
 
 defineProps<{
-  eyebrow: string
+  eyebrow?: string
   title: string
   code: string
   linkText?: string
@@ -32,53 +32,57 @@ defineProps<{
   grid-template-columns: 1fr 1fr;
   gap: 40px;
   align-items: center;
-  padding: 48px;
-  border-radius: 20px;
-  color: #f4f2ff;
-  background: linear-gradient(135deg, #4338ca 0%, #7c3aed 55%, #db2777 100%);
+  padding: 44px;
+  border-radius: 14px;
+  color: #e2e8f0;
+  background: var(--vbr-ink-band, #0d1b38);
+  border: 1px solid var(--vbr-ink-band-border, rgba(96, 165, 250, 0.28));
 }
 
-/* Sem min-width: 0, um item de grid não encolhe além do conteúdo
-   intrínseco (a linha de código), e o card inteiro estoura a largura
-   da tela em vez de deixar a rolagem interna do CodeWindow assumir. */
 .ah-text,
 .ah-code {
   min-width: 0;
 }
 
-.ah-eyebrow {
+.ah-badge {
   display: inline-block;
+  font-family: var(--vp-font-family-mono);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #f0abfc;
-  margin-bottom: 12px;
+  font-weight: 600;
+  color: #e0b354;
+  background: rgba(224, 179, 84, 0.12);
+  border: 1px solid rgba(224, 179, 84, 0.3);
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 16px;
 }
 
 .ah-title {
-  font-size: 28px;
+  font-size: clamp(22px, 2.5vw, 28px);
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
   margin: 0 0 14px;
   color: #ffffff;
+  text-wrap: balance;
 }
 
 .ah-desc {
   font-size: 15px;
   line-height: 1.7;
-  color: #e5e1ff;
-  margin: 0 0 18px;
+  color: #cbd5e1;
+  margin: 0 0 22px;
 }
 
 .ah-desc :deep(a) {
-  color: #ffffff;
+  color: #e0b354;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .ah-desc :deep(code) {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 4px;
   padding: 2px 6px;
 }
@@ -89,38 +93,54 @@ defineProps<{
   gap: 6px;
   font-size: 14px;
   font-weight: 700;
-  color: #ffffff;
-  text-decoration: none;
+  color: #091711 !important;
+  text-decoration: none !important;
   padding: 10px 18px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.14);
+  background: #34d399;
   transition: background 0.15s ease;
 }
 
 .ah-link:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: #6ee7b7;
+  color: #091711 !important;
 }
 
 .ah-code :deep(.cw-window) {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: rgba(15, 10, 40, 0.35);
+  border-color: rgba(148, 163, 184, 0.2);
+  background: rgba(7, 13, 28, 0.72);
 }
 
 .ah-code :deep(.cw-titlebar) {
-  background: rgba(15, 10, 40, 0.35);
-  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(7, 13, 28, 0.9);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.ah-code :deep(.cw-title) {
+  color: #94a3b8;
+}
+
+.ah-code :deep(.cw-copy) {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #d6e4dc;
+}
+
+.ah-code :deep(.cw-copy:hover) {
+  border-color: #34d399;
+  color: #34d399;
 }
 
 .ah-code :deep(.cw-code) {
-  color: #f4f2ff;
+  color: #e6f0ea;
 }
 
-.ah-code :deep(.tok-comment) { color: #c7bdf0; }
-.ah-code :deep(.tok-keyword) { color: #f9a8d4; }
-.ah-code :deep(.tok-string) { color: #86efac; }
-.ah-code :deep(.tok-boolean) { color: #fcd34d; }
-.ah-code :deep(.tok-class) { color: #93c5fd; }
-.ah-code :deep(.tok-prop) { color: #fde68a; }
+.ah-code :deep(.tok-comment) { color: #7f9a8c; }
+.ah-code :deep(.tok-keyword) { color: #34d399; }
+.ah-code :deep(.tok-string) { color: #e0b354; }
+.ah-code :deep(.tok-boolean) { color: #fbbf24; }
+.ah-code :deep(.tok-class) { color: #7dd3fc; }
+.ah-code :deep(.tok-prop) { color: #a7f3d0; }
 
 @media (max-width: 860px) {
   .ah-band {
@@ -129,20 +149,17 @@ defineProps<{
   }
 }
 
-/* Em telas pequenas o card ocupa a largura toda (cancelando o gutter
-   de 24px do HomeSection) e perde o cantos arredondados, já que
-   encosta nas bordas da viewport. */
 @media (max-width: 640px) {
   .ah-band {
     margin-inline: -24px;
     border-radius: 0;
+    border-inline: none;
     padding: 28px 20px;
   }
 
   .ah-link {
     display: flex;
     width: fit-content;
-    margin-inline: auto;
   }
 }
 </style>

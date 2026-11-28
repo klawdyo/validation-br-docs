@@ -1,9 +1,10 @@
 <template>
   <section class="hs-section">
     <div class="hs-inner">
-      <span v-if="eyebrow" class="hs-eyebrow">{{ eyebrow }}</span>
-      <h2 v-if="title" class="hs-title">{{ title }}</h2>
-      <p v-if="$slots.description" class="hs-desc"><slot name="description" /></p>
+      <div v-if="title || $slots.description" class="hs-header">
+        <h2 v-if="title" class="hs-title">{{ title }}</h2>
+        <p v-if="$slots.description" class="hs-desc"><slot name="description" /></p>
+      </div>
       <div class="hs-content">
         <slot />
       </div>
@@ -20,7 +21,7 @@ defineProps<{
 
 <style scoped>
 .hs-section {
-  padding: 12px 24px 56px;
+  padding: 40px 24px 36px;
 }
 
 .hs-inner {
@@ -28,28 +29,25 @@ defineProps<{
   margin: 0 auto;
 }
 
-.hs-eyebrow {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--vp-c-brand-1);
-  margin-bottom: 10px;
+.hs-header {
+  margin-bottom: 24px;
 }
 
 .hs-title {
-  font-size: 26px;
+  font-size: clamp(22px, 2.6vw, 28px);
   font-weight: 800;
-  line-height: 1.3;
-  margin: 0 0 24px;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  margin: 0;
   color: var(--vp-c-text-1);
+  text-wrap: balance;
 }
 
 .hs-desc {
-  font-size: 15px;
+  font-size: 15.5px;
+  line-height: 1.6;
   color: var(--vp-c-text-2);
-  margin: -12px 0 24px;
-  max-width: 640px;
+  margin: 10px 0 0;
+  max-width: 68ch;
 }
 </style>

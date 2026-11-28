@@ -9,9 +9,7 @@
         :class="{ active: selected === d.id }"
         @click="selected = d.id"
       >
-        <span class="dg-card-tag">{{ d.tag }}</span>
         <strong class="dg-card-title">{{ d.title }}</strong>
-        <span class="dg-card-details">{{ d.details }}</span>
       </button>
     </div>
 
@@ -71,7 +69,7 @@ const current = computed(
 .dg-cards {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   max-height: 480px;
   overflow-y: auto;
   padding-right: 6px;
@@ -79,48 +77,37 @@ const current = computed(
 
 .dg-card {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
   text-align: left;
-  padding: 16px 18px;
-  border-radius: 12px;
+  padding: 11px 15px;
+  border-radius: 9px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
   font: inherit;
   color: inherit;
 }
 
 .dg-card:hover {
   border-color: var(--vp-c-brand-1);
-  transform: translateY(-2px);
 }
 
 .dg-card.active {
   border-color: var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft, var(--vp-c-bg-alt));
-  box-shadow: 0 8px 20px -14px var(--vp-c-brand-1);
-}
-
-.dg-card-tag {
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--vp-c-brand-1);
 }
 
 .dg-card-title {
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 14.5px;
+  font-weight: 600;
   color: var(--vp-c-text-1);
 }
 
-.dg-card-details {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--vp-c-text-2);
+.dg-card.active .dg-card-title {
+  color: var(--vp-c-brand-1);
+  font-weight: 700;
 }
 
 .dg-preview {

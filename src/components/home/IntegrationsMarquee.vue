@@ -121,8 +121,8 @@ const trackItems = [...libraries, ...libraries]
 
 .im-item:hover {
   transform: translateY(-2px);
-  border-color: #8b5cf6;
-  box-shadow: 0 10px 20px -14px rgba(139, 92, 246, 0.55);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 8px 18px -12px rgba(29, 78, 216, 0.35);
 }
 
 .im-thumb {
@@ -140,6 +140,10 @@ const trackItems = [...libraries, ...libraries]
   height: 100%;
   object-fit: cover;
   display: block;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
 }
 
 .im-name {

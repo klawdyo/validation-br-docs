@@ -1,22 +1,43 @@
 <template>
   <div class="cw-window">
     <div class="cw-titlebar">
-      <span class="cw-dot cw-dot-red" />
-      <span class="cw-dot cw-dot-yellow" />
-      <span class="cw-dot cw-dot-green" />
-      <span v-if="title" class="cw-title">{{ title }}</span>
+      <span class="cw-title">{{ title || 'TypeScript' }}</span>
+      <button
+        type="button"
+        class="cw-copy"
+        :aria-label="copied ? 'Código copiado' : 'Copiar código'"
+        @click="copyCode"
+      >
+        {{ copied ? 'Copiado' : 'Copiar' }}
+      </button>
     </div>
     <pre class="cw-pre"><code class="cw-code" v-html="highlighted" /></pre>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 const props = defineProps<{
   code: string
   title?: string
 }>()
+
+const copied = ref(false)
+let timer: ReturnType<typeof setTimeout> | undefined
+
+async function copyCode() {
+  try {
+    await navigator.clipboard.writeText(props.code)
+    copied.value = true
+    if (timer) clearTimeout(timer)
+    timer = setTimeout(() => {
+      copied.value = false
+    }, 1800)
+  } catch {
+    copied.value = false
+  }
+}
 
 function escapeHtml(s: string) {
   return s
@@ -61,7 +82,7 @@ const highlighted = computed(() =>
 
 <style scoped>
 .cw-window {
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
   overflow: hidden;
@@ -70,28 +91,36 @@ const highlighted = computed(() =>
 .cw-titlebar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
   border-bottom: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-alt);
 }
 
-.cw-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
+.cw-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  font-family: var(--vp-font-family-mono);
 }
 
-.cw-dot-red { background: #ff5f56; }
-.cw-dot-yellow { background: #ffbd2e; }
-.cw-dot-green { background: #27c93f; }
+.cw-copy {
+  padding: 2px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  font-family: var(--vp-font-family-base);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
 
-.cw-title {
-  margin-left: 8px;
-  font-size: 12px;
-  color: var(--vp-c-text-3);
-  font-family: var(--vp-font-family-mono);
+.cw-copy:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
 }
 
 .cw-pre {
@@ -109,12 +138,15 @@ const highlighted = computed(() =>
 }
 
 .cw-code :deep(.tok-comment) { color: var(--vp-c-text-3); font-style: italic; }
-.cw-code :deep(.tok-keyword) { color: #c586c0; }
-.cw-code :deep(.tok-string) { color: #22a06b; }
-.cw-code :deep(.tok-boolean) { color: #d19a66; font-weight: 600; }
-.cw-code :deep(.tok-class) { color: #4d9de0; font-weight: 600; }
-.cw-code :deep(.tok-prop) { color: #e0a72e; }
+.cw-code :deep(.tok-keyword) { color: #0f6b4a; font-weight: 600; }
+.cw-code :deep(.tok-string) { color: #9a6700; }
+.cw-code :deep(.tok-boolean) { color: #b45309; font-weight: 600; }
+.cw-code :deep(.tok-class) { color: #1d4ed8; font-weight: 600; }
+.cw-code :deep(.tok-prop) { color: #0369a1; }
 
-.dark .cw-code :deep(.tok-string) { color: #7ee2a8; }
-.dark .cw-code :deep(.tok-class) { color: #7cb7f5; }
+.dark .cw-code :deep(.tok-keyword) { color: #34d399; }
+.dark .cw-code :deep(.tok-string) { color: #e0b354; }
+.dark .cw-code :deep(.tok-boolean) { color: #fbbf24; }
+.dark .cw-code :deep(.tok-class) { color: #7dd3fc; }
+.dark .cw-code :deep(.tok-prop) { color: #a7f3d0; }
 </style>
