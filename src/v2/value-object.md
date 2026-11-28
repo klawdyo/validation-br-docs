@@ -53,7 +53,7 @@ boleto.expiresAt // -> Date
 
 ## Usando Value Objects com APIs, formulários e schemas
 
-Você pode receber Value Objects diretamente nos handlers da sua API usando [Standard Schema v1](/v2/standard-schema/) com `output: 'object'` ou com transformações no [Zod](/v2/integrations/zod), [Valibot](/v2/integrations/valibot), [Effect Schema](/v2/integrations/effect-schema) e outras integrações:
+Você pode receber Value Objects diretamente nos handlers da sua API usando [Standard Schema v1](/v2/standard-schema) com `output: 'object'` ou com transformações no [Zod](/v2/integrations/zod), [Valibot](/v2/integrations/valibot), [Effect Schema](/v2/integrations/effect-schema) e outras integrações:
 
 ```ts
 import { cpfSchema } from 'validation-br/standard-schema'
@@ -66,4 +66,4 @@ E se em algum ponto você precisar apenas de um booleano simples (`true`/`false`
 
 ## Quer criar seu próprio Value Object?
 
-Veja a documentação da classe abstrata [Base](/v2/base) para estender a `validation-br` com documentos próprios do seu domínio e ainda ganhar suporte automático ao [Standard Schema v1](/v2/standard-schema/) via `createSchema()`.
+Veja a documentação da classe abstrata [Base](/v2/base) para estender a `validation-br` com documentos próprios do seu domínio e ainda ganhar suporte automático ao [Standard Schema v1](/v2/standard-schema) via `createSchema()`.

@@ -10,7 +10,7 @@ description: Biblioteca TypeScript com zero dependências para validar, mascarar
 
 <HomeSection title="API consistente">
   <template #description>
-    Use funções booleanas rápidas, <strong>Value Objects</strong> imutáveis com <code>.mask()</code> e <code>.redact()</code>, ou integre diretamente via <a href="/v2/standard-schema/">Standard Schema v1</a>.
+    Use funções booleanas rápidas, <strong>Value Objects</strong> imutáveis com <code>.mask()</code> e <code>.redact()</code>, ou integre diretamente via <a href="/v2/standard-schema">Standard Schema v1</a>.
   </template>
 
 <HeroCode :code="heroCode" />
@@ -32,7 +32,7 @@ description: Biblioteca TypeScript com zero dependências para validar, mascarar
 
 <HomeSection title="Suporte a integração com várias bibliotecas">
   <template #description>
-    Use <code>validation-br</code> diretamente com as principais ferramentas de schema e formulários do ecossistema JavaScript/TypeScript — ou sem <em>adapters</em> via <a href="/v2/standard-schema/">Standard Schema v1</a>.
+    Use <code>validation-br</code> diretamente com as principais ferramentas de schema e formulários do ecossistema JavaScript/TypeScript — ou sem <em>adapters</em> via <a href="/v2/standard-schema">Standard Schema v1</a>.
   </template>
 
 <IntegrationsMarquee />

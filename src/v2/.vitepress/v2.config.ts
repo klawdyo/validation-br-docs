@@ -3,7 +3,7 @@ import { DefaultTheme } from 'vitepress';
 export const sideBar: DefaultTheme.SidebarItem[] = [
   { text: 'Home', link: '/' },
   { text: 'Instalação', link: '/v2/install' },
-  { text: 'Standard Schema (v1)', link: '/v2/standard-schema/' },
+  { text: 'Standard Schema (v1)', link: '/v2/standard-schema' },
   { text: 'Migrando da 1.x', link: '/v2/migration' },
 
   {
@@ -52,7 +52,7 @@ export const sideBar: DefaultTheme.SidebarItem[] = [
   {
     text: 'Integrações',
     items: [
-      { text: 'Todas as integrações', link: '/v2/integrations/' },
+      { text: 'Todas as integrações', link: '/v2/integrations' },
       { text: 'Zod', link: '/v2/integrations/zod' },
       { text: 'Valibot', link: '/v2/integrations/valibot' },
       { text: 'ArkType', link: '/v2/integrations/arktype' },

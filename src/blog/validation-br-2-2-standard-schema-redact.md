@@ -112,7 +112,7 @@ const cpf = cpfSchema({
 })
 ```
 
-Todos os **21 documentos** já têm sua factory pronta (`cpfSchema`, `cnpjSchema`, `boletoSchema`, `pixKeySchema`, `cepSchema`, `carPlateSchema`, etc.). E se você criar um validador próprio estendendo [`Base`](/v2/base), também pode usar `createSchema(SuaClasse)` para ganhar suporte ao Standard Schema v1 sem boilerplate. Veja a [documentação completa de Standard Schema v1](/v2/standard-schema/).
+Todos os **21 documentos** já têm sua factory pronta (`cpfSchema`, `cnpjSchema`, `boletoSchema`, `pixKeySchema`, `cepSchema`, `carPlateSchema`, etc.). E se você criar um validador próprio estendendo [`Base`](/v2/base), também pode usar `createSchema(SuaClasse)` para ganhar suporte ao Standard Schema v1 sem boilerplate. Veja a [documentação completa de Standard Schema v1](/v2/standard-schema).
 
 ---
 
@@ -162,7 +162,7 @@ Ainda na **v2.1.0**, a validação de e-mail (`Email` / `isEmail`) foi revisada 
 
 ## 4. 16 exemplos prontos com as principais bibliotecas do mercado
 
-Se o seu projeto já usa outra biblioteca de validação ou formulários e você quer integrar a `validation-br`, agora temos **16 integrações documentadas de ponta a ponta** em [`/v2/integrations/`](/v2/integrations/) (com projetos executáveis na pasta [`examples/`](https://github.com/klawdyo/validation-br/tree/main/examples)):
+Se o seu projeto já usa outra biblioteca de validação ou formulários e você quer integrar a `validation-br`, agora temos **16 integrações documentadas de ponta a ponta** em [`/v2/integrations/`](/v2/integrations) (com projetos executáveis na pasta [`examples/`](https://github.com/klawdyo/validation-br/tree/main/examples)):
 
 - **Schemas:** [Zod](/v2/integrations/zod), [Valibot](/v2/integrations/valibot), [ArkType](/v2/integrations/arktype), [TypeBox](/v2/integrations/typebox), [AJV](/v2/integrations/ajv), [Superstruct](/v2/integrations/superstruct), [Effect Schema](/v2/integrations/effect-schema), [Joi](/v2/integrations/joi) e [Yup](/v2/integrations/yup)
 - **Formulários e Frameworks:** [TanStack Form](/v2/integrations/tanstack-form), [VineJS (AdonisJS v6)](/v2/integrations/vinejs), [VeeValidate](/v2/integrations/vee-validate), [Vuelidate](/v2/integrations/vuelidate), [Vest](/v2/integrations/vest), [Class-Validator (NestJS/TypeORM)](/v2/integrations/class-validator) e [Indicative](/v2/integrations/indicative)
@@ -184,7 +184,7 @@ yarn add validation-br
 ## Links úteis
 
 - **Documentação oficial:** [validation-br.js.org](https://validation-br.js.org/)
-- **Guia do Standard Schema:** [/v2/standard-schema/](/v2/standard-schema/)
+- **Guia do Standard Schema:** [/v2/standard-schema/](/v2/standard-schema)
 - **Guia de Ofuscação (LGPD):** [/v2/redact](/v2/redact)
 - **Repositório no GitHub:** [github.com/klawdyo/validation-br](https://github.com/klawdyo/validation-br)
 
@@ -192,4 +192,4 @@ Se a biblioteca te ajuda no dia a dia, uma ⭐ no GitHub ajuda muito o projeto a
 
 ---
 
-[← Voltar para o blog](/blog/)
+[← Voltar para o blog](/blog)

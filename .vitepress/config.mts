@@ -17,6 +17,8 @@ export default defineConfig({
   title: Shared.name,
   description: Shared.description,
   cleanUrls: true,
+  // Índices de subpasta (index.md) são servidos sem barra final na Vercel (cleanUrls: true)
+  ignoreDeadLinks: [/^\/(v1|blog|v2\/integrations|v2\/standard-schema)$/],
 
   sitemap: {
     hostname: Shared.url,
@@ -24,8 +26,8 @@ export default defineConfig({
     transformItems: (items) =>
       items
         .filter((item) => !NOINDEX_URLS.includes(item.url.replace(/^\//, '')))
-        // Índices de versão sem barra final (/v1, /v2), igual à canonical
-        .map((item) => ({ ...item, url: item.url.replace(/^(v[12])\/$/, '$1') })),
+        // Remove barra final de qualquer índice de subpasta (/v1, /blog, /v2/integrations, /v2/standard-schema), igual à canonical
+        .map((item) => ({ ...item, url: item.url.replace(/\/$/, '') })),
   },
 
   transformHead({ page, pageData, title, description }) {
@@ -128,7 +130,7 @@ export default defineConfig({
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'Blog', link: '/blog/' },
+      { text: 'Blog', link: '/blog' },
       {
         text: 'Versão',
         items: [
@@ -141,6 +143,7 @@ export default defineConfig({
     logo: '/logo-transparent.png',
 
     sidebar: {
+      '/blog': [],
       '/blog/': [],
       '/v1/': v1SideBar,
       '/v2/': v2SideBar,

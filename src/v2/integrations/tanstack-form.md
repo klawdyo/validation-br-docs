@@ -77,4 +77,4 @@ console.log(await run('906.259.666-51')) // -> { valid: true, errors: [] }
 console.log(await run('906.259.666-52')) // -> { valid: false, errors: [ 'CPF inválido' ] }
 ```
 
-> Saiba mais em [Standard Schema (v1)](/v2/standard-schema/) ou veja [todas as integrações](/v2/integrations/).
+> Saiba mais em [Standard Schema (v1)](/v2/standard-schema) ou veja [todas as integrações](/v2/integrations).

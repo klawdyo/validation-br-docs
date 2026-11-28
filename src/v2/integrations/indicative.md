@@ -49,4 +49,4 @@ console.log(await run('906.259.666-51')) // -> { valid: true, value: { cpf: '906
 console.log(await run('906.259.666-52')) // -> { valid: false, errors: [...] }
 ```
 
-> Veja também [todas as integrações](/v2/integrations/).
+> Veja também [todas as integrações](/v2/integrations).

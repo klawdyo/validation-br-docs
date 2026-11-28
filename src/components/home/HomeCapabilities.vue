@@ -32,7 +32,7 @@ const items: Capability[] = [
   {
     title: 'Standard Schema (v1)',
     details: 'Suporte nativo via validation-br/standard-schema para TanStack Form, tRPC, Hono, React Hook Form e VeeValidate — sem adapters.',
-    link: '/v2/standard-schema/',
+    link: '/v2/standard-schema',
     svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8l7-5 7 5"/><path d="M5 16l7 5 7-5"/></svg>',
   },
   {
@@ -74,7 +74,7 @@ const items: Capability[] = [
   {
     title: 'API flexível + 16 integrações',
     details: 'Use funções isX, Value Objects ou Standard Schema com Zod, Valibot, ArkType, TypeBox, AJV, VineJS e mais.',
-    link: '/v2/integrations/',
+    link: '/v2/integrations',
     svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6h7"/><path d="M6 8.5v7"/><path d="M18 8.5v7"/><path d="M8.5 18h7"/></svg>',
   },
 ]

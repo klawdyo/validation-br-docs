@@ -28,10 +28,10 @@
     </div>
 
     <div class="im-footer">
-      <a href="/v2/integrations/" class="im-all">
+      <a href="/v2/integrations" class="im-all">
         Ver todas as 16 integrações <span aria-hidden="true">→</span>
       </a>
-      <a href="/v2/standard-schema/" class="im-secondary">
+      <a href="/v2/standard-schema" class="im-secondary">
         Ou use via Standard Schema v1 <span aria-hidden="true">→</span>
       </a>
     </div>

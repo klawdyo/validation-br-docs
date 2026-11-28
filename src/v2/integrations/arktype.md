@@ -47,4 +47,4 @@ console.log(run('906.259.666-51')) // -> { valid: true, cpf: '90625966651', mask
 console.log(run('906.259.666-52')) // -> { valid: false, message: 'cpf must be a valid CPF (was "906.259.666-52")' }
 ```
 
-> Veja também [todas as integrações](/v2/integrations/) ou use o suporte nativo ao [Standard Schema v1](/v2/standard-schema/).
+> Veja também [todas as integrações](/v2/integrations) ou use o suporte nativo ao [Standard Schema v1](/v2/standard-schema).

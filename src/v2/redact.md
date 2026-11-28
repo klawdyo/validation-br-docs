@@ -72,7 +72,7 @@ Cada documento aplica uma estratégia de ofuscação pensada para preservar apen
 
 ## Combinando com Standard Schema
 
-Ao usar `output: 'object'` com o [Standard Schema v1](/v2/standard-schema/), seu handler já recebe o Value Object pronto para persistir `.value` no banco e registrar `.redact()` nos logs:
+Ao usar `output: 'object'` com o [Standard Schema v1](/v2/standard-schema), seu handler já recebe o Value Object pronto para persistir `.value` no banco e registrar `.redact()` nos logs:
 
 ```ts
 import { initTRPC } from '@trpc/server'

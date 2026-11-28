@@ -28,7 +28,7 @@
     </article>
 
     <div v-if="compact" class="bl-footer">
-      <a href="/blog/" class="bl-all">
+      <a href="/blog" class="bl-all">
         Ver todas as postagens no blog <span aria-hidden="true">→</span>
       </a>
     </div>

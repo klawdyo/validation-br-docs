@@ -57,7 +57,7 @@
           <a href="#o-que-valida" class="hh-btn hh-btn-secondary">
             Ver 21 validadores
           </a>
-          <a href="/v2/standard-schema/" class="hh-btn hh-btn-ghost">
+          <a href="/v2/standard-schema" class="hh-btn hh-btn-ghost">
             Standard Schema v1
           </a>
           <a href="/v1" class="hh-legacy">

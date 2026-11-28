@@ -49,4 +49,4 @@ console.log(run('906.259.666-51')) // -> { valid: true, cpf: '90625966651', mask
 console.log(run('906.259.666-52')) // -> { valid: false, message: 'CPF inválido' }
 ```
 
-> O mesmo padrão vale para qualquer outro documento da biblioteca (`isCNPJ` + `CNPJ`, `isCEP` + `CEP`, `isBoleto` + `Boleto`, etc.). Veja também [todas as integrações](/v2/integrations/).
+> O mesmo padrão vale para qualquer outro documento da biblioteca (`isCNPJ` + `CNPJ`, `isCEP` + `CEP`, `isBoleto` + `Boleto`, etc.). Veja também [todas as integrações](/v2/integrations).

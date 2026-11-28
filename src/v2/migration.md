@@ -9,7 +9,7 @@ Migre da API de funções soltas da 1.x para os Value Objects imutáveis da 2.x.
 
 ## Por que migrar para a 2.x?
 
-Na 1.x, cada documento era um conjunto de funções soltas (`validate`, `dv`, `fake`, `mask`, `normalize`). Na 2.x, cada documento é uma **[classe imutável (Value Object)](/v2/value-object)** que já valida no construtor e guarda o valor normalizado — menos chamadas repetidas, menos chance de esquecer de normalizar antes de validar, além de recursos exclusivos da v2 como **CNPJ alfanumérico**, **ofuscação LGPD (`.redact()`)** e suporte nativo ao **[Standard Schema v1](/v2/standard-schema/)**.
+Na 1.x, cada documento era um conjunto de funções soltas (`validate`, `dv`, `fake`, `mask`, `normalize`). Na 2.x, cada documento é uma **[classe imutável (Value Object)](/v2/value-object)** que já valida no construtor e guarda o valor normalizado — menos chamadas repetidas, menos chance de esquecer de normalizar antes de validar, além de recursos exclusivos da v2 como **CNPJ alfanumérico**, **ofuscação LGPD (`.redact()`)** e suporte nativo ao **[Standard Schema v1](/v2/standard-schema)**.
 
 As funções `isX` importadas diretamente de `validation-br` (ex.: `isCPF`, `isCNPJ`) continuam funcionando exatamente como antes — a mudança afeta só quem importava os submódulos (`validation-br/cpf`, `validation-br/cnpj` etc).
 

@@ -8,7 +8,7 @@ description: Veja como validar CPF e documentos brasileiros em formulários Vue.
 
 Valide CPF, CNPJ e documentos brasileiros em formulários Vue.js com VeeValidate.
 
-O [VeeValidate](https://vee-validate.logaretm.com/) é uma das bibliotecas mais populares para validação de formulários no Vue.js. Você pode registrar regras customizadas globais com `defineRule()` reaproveitando `isCPF`, ou usar diretamente os schemas nativos do [Standard Schema v1](/v2/standard-schema/) (`cpfSchema()`, `cnpjSchema()`).
+O [VeeValidate](https://vee-validate.logaretm.com/) é uma das bibliotecas mais populares para validação de formulários no Vue.js. Você pode registrar regras customizadas globais com `defineRule()` reaproveitando `isCPF`, ou usar diretamente os schemas nativos do [Standard Schema v1](/v2/standard-schema) (`cpfSchema()`, `cnpjSchema()`).
 
 ## Exemplo com `defineRule`
 
@@ -51,4 +51,4 @@ import { cpfSchema } from 'validation-br/standard-schema'
 const { value: cpf, errorMessage } = useField('cpf', cpfSchema({ message: 'CPF inválido' }))
 ```
 
-> Saiba mais em [Standard Schema (v1)](/v2/standard-schema/) ou veja [todas as integrações](/v2/integrations/).
+> Saiba mais em [Standard Schema (v1)](/v2/standard-schema) ou veja [todas as integrações](/v2/integrations).

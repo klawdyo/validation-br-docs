@@ -10,7 +10,7 @@ A classe abstrata comum a todos os 21 validadores da `validation-br`.
 
 Toda classe de documento da `validation-br` (`CPF`, `CNPJ`, `Boleto`, `PixKey`, etc.) herda de `Base`. Ela define o contrato padrão de [Value Object imutável](/v2/value-object) da biblioteca: normalização, validação, `.value`, `.toString()`, `.mask()`, [`.redact()`](/v2/redact) e os métodos estáticos `checksum()` e `fake()`.
 
-Você não instancia `Base` diretamente, mas pode estendê-la para criar validadores próprios do seu domínio com a mesma ergonomia — e ainda transformá-los em schemas compatíveis com [Standard Schema v1](/v2/standard-schema/) usando `createSchema()`.
+Você não instancia `Base` diretamente, mas pode estendê-la para criar validadores próprios do seu domínio com a mesma ergonomia — e ainda transformá-los em schemas compatíveis com [Standard Schema v1](/v2/standard-schema) usando `createSchema()`.
 
 ## Contrato da classe `Base`
 

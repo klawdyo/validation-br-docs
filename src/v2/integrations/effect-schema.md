@@ -57,4 +57,4 @@ console.log(run('906.259.666-51')) // -> { valid: true, cpf: '90625966651', mask
 console.log(run('906.259.666-52')) // -> { valid: false, message: '... CPF inválido' }
 ```
 
-> Veja também [todas as integrações](/v2/integrations/).
+> Veja também [todas as integrações](/v2/integrations).
