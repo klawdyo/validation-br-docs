@@ -1,7 +1,6 @@
 import { h, computed, watchEffect, nextTick } from 'vue'
 import Theme from 'vitepress/theme'
 import { useRoute } from 'vitepress'
-import VersionSelector from '../components/VersionSelector.vue'
 import VersionBadge from '../components/VersionBadge.vue'
 import VersionRedirect from '../components/VersionRedirect.vue'
 import DocPlayground from '../../src/components/playground/DocPlayground.vue'
@@ -11,6 +10,8 @@ import HeroCode from '../../src/components/home/HeroCode.vue'
 import HomeSection from '../../src/components/home/HomeSection.vue'
 import AlphaHighlight from '../../src/components/home/AlphaHighlight.vue'
 import DocGrid from '../../src/components/home/DocGrid.vue'
+import IntegrationsMarquee from '../../src/components/home/IntegrationsMarquee.vue'
+import BlogList from '../../src/components/blog/BlogList.vue'
 import './custom.css'
 import './v2.css'
 import 'uno.css' // Importação vital para as classes funcionarem
@@ -44,7 +45,6 @@ export default {
       { class: { 'theme-v2': isV2.value } },
       [
         h(Theme.Layout, null, {
-          // 'nav-bar-content-after': () => h(VersionSelector),
           'nav-bar-title-after': () => h(VersionBadge),
           'not-found': () => h(VersionRedirect),
         }),
@@ -59,5 +59,7 @@ export default {
     app.component('HomeSection', HomeSection)
     app.component('AlphaHighlight', AlphaHighlight)
     app.component('DocGrid', DocGrid)
+    app.component('IntegrationsMarquee', IntegrationsMarquee)
+    app.component('BlogList', BlogList)
   },
 }

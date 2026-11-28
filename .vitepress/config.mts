@@ -7,7 +7,7 @@ import { sideBar as v2SideBar } from '../src/v2/.vitepress/v2.config.ts';
 import Unocss from 'unocss/vite'
 import { Versions } from './theme/versions.enum.ts';
 
-const NOINDEX_PAGES = ['404.md', 'test-icon.md', 'markdown-examples.md', 'api-examples.md'];
+const NOINDEX_PAGES = ['404.md'];
 const NOINDEX_URLS = NOINDEX_PAGES.map((p) => p.replace(/\.md$/, ''));
 
 // https://vitepress.dev/reference/site-config
@@ -39,8 +39,8 @@ export default defineConfig({
       clean = clean.replace(/(^|\/)index$/, '');
     }
 
-    // Se for uma página sem v1 e sem v2 (ex: 'cpf', 'install', etc.), a rota canônica é na v2
-    if (!clean.startsWith('v1') && !clean.startsWith('v2') && clean !== '') {
+    // Se for uma página sem v1, v2 e blog (ex: 'cpf', 'install', etc.), a rota canônica é na v2
+    if (!clean.startsWith('v1') && !clean.startsWith('v2') && !clean.startsWith('blog') && clean !== '') {
       clean = `v2/${clean}`;
     }
 
@@ -49,13 +49,17 @@ export default defineConfig({
 
     const pageTitle = pageData.frontmatter.title || title || Shared.name;
     const pageDescription = pageData.frontmatter.description || description || Shared.description;
-    const ogImage = `${Shared.url.replace(/\/$/, '')}/logo-light.jpg`;
+    const isBlogPost = clean.startsWith('blog/') && clean !== 'blog';
+    const coverPath = typeof pageData.frontmatter.cover === 'string' ? pageData.frontmatter.cover : '/logo-light.jpg';
+    const ogImage = coverPath.startsWith('http')
+      ? coverPath
+      : `${Shared.url.replace(/\/$/, '')}${coverPath}`;
 
     return [
       ['link', { rel: 'canonical', href: canonicalUrl }],
 
       // Open Graph
-      ['meta', { property: 'og:type', content: 'website' }],
+      ['meta', { property: 'og:type', content: isBlogPost ? 'article' : 'website' }],
       ['meta', { property: 'og:site_name', content: Shared.name }],
       ['meta', { property: 'og:title', content: pageTitle }],
       ['meta', { property: 'og:description', content: pageDescription }],
@@ -116,10 +120,11 @@ export default defineConfig({
     nav: [
       // { text: 'Examples', link: String(useData().page)},
       { text: 'Home', link: '/' },
+      { text: 'Blog', link: '/blog/' },
       {
         text: 'Versão',
         items: [
-          { text: Versions.current, link: '/v2', },
+          { text: Versions.current, link: '/v2/install', },
           { text: Versions.legacy, link: '/v1', },
         ]
       },
@@ -132,6 +137,7 @@ export default defineConfig({
 
 
     sidebar: {
+      '/blog/': [],
       '/v1/': v1SideBar,
       '/v2/': v2SideBar,
       '/': v2SideBar,
