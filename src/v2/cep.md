@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: CEP — validação de código postal por UF
-description: Valide CEP em JavaScript ou TypeScript, descubra a UF pela faixa numérica e gere CEPs de exemplo para testes em Node.js ou no navegador.
+title: CEP: validador e gerador de CEP em JavaScript
+description: Valide CEP por UF e use o gerador de CEP para gerar CEPs de teste em JavaScript, TypeScript e Node.js, inclusive de uma UF específica.
 ---
 
 # CEP
 
 Valide CEP e descubra a UF pela faixa numérica com JavaScript e TypeScript.
 
-Use o validador de CEP para conferir o formato do código postal, a função que identifica a UF pela faixa numérica, e gere CEPs de exemplo para testes em Node.js ou no navegador com a validation-br. CEP identifica uma área de entrega dos Correios — uma cidade, um bairro ou até um endereço específico, dependendo da faixa. É um dos campos mais comuns em formulários de cadastro, checkout de e-commerce e sistemas de logística no Brasil.
+Com a validation-br você usa o validador de CEP para conferir o formato do código postal e identificar a UF pela faixa numérica, e o gerador de CEP para criar exemplos de teste em Node.js ou no navegador. O CEP identifica uma área de entrega dos Correios (uma cidade, um bairro ou até um endereço específico, dependendo da faixa) e é um dos campos mais comuns em formulários de cadastro, checkout de e-commerce e sistemas de logística no Brasil.
 
 <Callout type="warning">
   Este validador só confere o <strong>formato</strong> do CEP (e,
@@ -28,6 +28,18 @@ Use o validador de CEP para conferir o formato do código postal, a função que
   :validate="handleValidate"
   :generate="handleGenerate"
 />
+
+## Gerar CEP
+
+Para gerar CEP em JavaScript, use `CEP.fake()`, que sorteia um CEP dentro das faixas de qualquer UF, ou passe `{ uf: UF.RN }` para limitar a uma UF. Como o CEP não tem dígito verificador, o número gerado é apenas um código no formato e na faixa corretos, sem endereço real associado. Serve para testes, seeds e fixtures.
+
+```js
+import { CEP } from 'validation-br/cep';
+import { UF } from 'validation-br/uf';
+
+CEP.fake();                 // de qualquer UF
+CEP.fake({ uf: UF.RN }).mask(); // de uma UF específica, com hífen
+```
 
 ## Exemplos (API)
 

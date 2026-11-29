@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: CPF — validação e máscara em JavaScript
-description: Valide, formate e gere CPF em JavaScript ou TypeScript, com cálculo do dígito verificador e suporte completo a Node.js e ao navegador.
+title: CPF: validador e gerador de CPF em JavaScript
+description: Valide CPF e saiba como gerar CPF válido para testes. Gerador de CPF em JavaScript, TypeScript e Node.js, com dígito verificador e máscara.
 ---
 
 # CPF
 
 Valide CPF e gere números de teste com JavaScript e TypeScript.
 
-Use o validador de CPF para conferir o dígito verificador, o gerador de CPF automático para criar números fake em testes e seeds, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. O CPF identifica uma pessoa física perante a Receita Federal e é exigido em contratos, cadastros e serviços financeiros em todo o Brasil.
+Com a validation-br você usa o validador de CPF para conferir o dígito verificador e o gerador de CPF para criar números fake em testes e seeds, tudo em JavaScript, TypeScript e Node.js. O CPF identifica uma pessoa física perante a Receita Federal e é exigido em contratos, cadastros e serviços financeiros em todo o Brasil.
 
 <DocPlayground
   placeholder="Digite um CPF para validar"
@@ -18,6 +18,17 @@ Use o validador de CPF para conferir o dígito verificador, o gerador de CPF aut
   :validate="handleValidate"
   :generate="handleGenerate"
 />
+
+## Gerar CPF
+
+Para gerar CPF em JavaScript, chame `CPF.fake()`. O número retornado tem dígitos verificadores válidos, mas não pertence a ninguém, o que o torna adequado para testes, seeds de banco de dados e fixtures. Use `toString()` para obter só os dígitos ou `mask()` para o formato `000.000.000-00`.
+
+```js
+import { CPF } from 'validation-br/cpf';
+
+CPF.fake().toString(); // só os dígitos
+CPF.fake().mask();     // com pontos e traço
+```
 
 ## Exemplos (API)
 

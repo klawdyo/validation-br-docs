@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: Processo Judicial — número CNJ (Módulo 97)
-description: Valide o número de processo judicial padrão CNJ em JavaScript ou TypeScript, com cálculo do dígito verificador em Módulo 97 e extração de campos.
+title: Processo Judicial CNJ: validador e gerador de número
+description: Valide e gere número de processo judicial CNJ em JavaScript, TypeScript e Node.js, com dígito verificador em Módulo 97 e extração de campos.
 ---
 
 # Processo Judicial
 
-Valide número de processo judicial CNJ com JavaScript e TypeScript.
+Valide e gere número de processo judicial CNJ com JavaScript e TypeScript.
 
-Use o validador de processo judicial para conferir o dígito verificador em Módulo 97, extraia os campos decompostos do número (ano, tribunal, órgão, origem), e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. É o número que identifica um processo em qualquer tribunal do país desde 2010 — antes disso, cada tribunal tinha sua própria numeração, o que dificultava acompanhar um processo entre instâncias diferentes. O formato é usado pelo Judiciário, Ministério Público e sistemas de peticionamento eletrônico como PJe e e-SAJ.
+Use o validador de processo judicial para conferir o dígito verificador em Módulo 97 e extrair os campos do número (ano, tribunal, órgão e origem). Se você precisa de um gerador de número de processo para testes, a validation-br também gera números fictícios com dígito correto, tudo em JavaScript, TypeScript e Node.js. O número segue o padrão do CNJ e identifica um processo em qualquer tribunal do país desde 2010; antes disso, cada tribunal tinha sua própria numeração, o que dificultava acompanhar um processo entre instâncias. O formato é usado pelo Judiciário, pelo Ministério Público e por sistemas de peticionamento eletrônico como PJe e e-SAJ.
 
 <DocPlayground
   placeholder="Digite um número de processo para validar"
@@ -33,6 +33,16 @@ a próxima. No final, o dígito verificador é `98` menos o resto da
 última etapa.
 
 <img src="/diagrams/judicial-process-check-digits.svg" alt="Cálculo passo a passo do dígito verificador do Processo Judicial (Módulo 97)" />
+
+## Gerar número de processo judicial
+
+O método `JudicialProcess.fake()` gera um número de processo com dígito verificador correto, mas fictício: ele não corresponde a nenhum processo real. Serve para testes, seeds e fixtures. Você pode fixar tribunal, órgão, ano e origem passando opções, e o dígito verificador é calculado em seguida.
+
+```js
+const processo = JudicialProcess.fake({ court: '5', subCourt: '15', year: '2012', origin: '0049' })
+processo.toString() // número sem máscara
+processo.mask()     // número com máscara
+```
 
 ## Exemplos (API)
 

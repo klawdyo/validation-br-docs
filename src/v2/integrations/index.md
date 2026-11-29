@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: Integrações com bibliotecas de validação — validation-br
+title: Integrações com bibliotecas de validação
 description: Veja como integrar a validation-br com Zod, Valibot, ArkType, TypeBox, AJV, Superstruct, Effect Schema, VineJS, TanStack Form, Vest, VeeValidate, Joi, Yup, Class-Validator, Indicative e Vuelidate.
 ---
 

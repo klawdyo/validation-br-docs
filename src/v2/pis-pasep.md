@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: PIS/PASEP — identificação do trabalhador
-description: Valide PIS, PASEP, NIS e NIT em JavaScript ou TypeScript com um único algoritmo, incluindo cálculo de dígito verificador e geração de exemplos.
+title: PIS/PASEP: validador e gerador de PIS, NIS e NIT
+description: Valide e gere PIS, PASEP, NIS e NIT em JavaScript, TypeScript e Node.js, com cálculo do dígito verificador e geração de números para testes.
 ---
 
 # PIS / PASEP
 
-Valide PIS, PASEP, NIS e NIT com JavaScript e TypeScript.
+Valide e gere PIS, PASEP, NIS e NIT com JavaScript e TypeScript.
 
-Use o validador de PIS/PASEP para conferir o dígito verificador com um único algoritmo, gere exemplos para testes, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. PIS/PASEP/NIS/NIT são o mesmo número usado como identificação do trabalhador — dá acesso a FGTS, seguro-desemprego, abono salarial e outros benefícios trabalhistas. O número costuma ser emitido no primeiro emprego formal e acompanha o trabalhador pela vida toda, então esse validador é comum em folhas de pagamento, admissões e sistemas de RH.
+Use o validador de PIS/PASEP para conferir o dígito verificador com um único algoritmo e o gerador de PIS para criar números de teste, com implementação completa em JavaScript, TypeScript e Node.js na validation-br. PIS, PASEP, NIS e NIT são o mesmo número, usado como identificação do trabalhador: ele dá acesso a FGTS, seguro-desemprego, abono salarial e outros benefícios trabalhistas. O número costuma ser emitido no primeiro emprego formal e acompanha o trabalhador pela vida toda, por isso o validador é comum em folhas de pagamento, admissões e sistemas de RH.
 
 <DocPlayground
   placeholder="Digite um PIS/PASEP para validar"
@@ -18,6 +18,16 @@ Use o validador de PIS/PASEP para conferir o dígito verificador com um único a
   :validate="handleValidate"
   :generate="handleGenerate"
 />
+
+## Gerar PIS/PASEP
+
+Para gerar um PIS, use `PIS.fake()`. Como PIS, PASEP, NIS e NIT compartilham o mesmo algoritmo, o número gerado serve para qualquer um deles. Ele é válido na estrutura e no dígito verificador, mas fictício, ou seja, não pertence a nenhum trabalhador. Use em testes, seeds e fixtures, com `mask()` quando precisar do formato `000.00000.00-0`.
+
+```js
+const exemplo = PIS.fake();
+exemplo.toString(); // 11 dígitos, sem máscara
+exemplo.mask();     // com máscara
+```
 
 ## Exemplos (API)
 

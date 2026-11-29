@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: CBI/SINTER — Código Imobiliário Brasileiro
-description: Valide o CIB do SINTER em JavaScript, com decodificação em Base 32 de Crockford e cálculo do dígito verificador para sistemas de registro de imóveis.
+title: Validador e gerador de CIB/SINTER (CBI) em JS
+description: Valide e gere o CIB do SINTER em JavaScript e TypeScript, com Base 32 de Crockford e cálculo do dígito verificador do Código Imobiliário Brasileiro.
 ---
 
 # CBI/SINTER
 
 Valide CIB do SINTER com JavaScript e TypeScript.
 
-Use o validador de CBI/SINTER para conferir o dígito verificador com decodificação em Base 32 de Crockford, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. CIB (Código Imobiliário Brasileiro) é o identificador único de um imóvel a nível nacional, criado pelo SINTER (Sistema Nacional de Gestão de Informações Territoriais, gerido pela Receita Federal) — o equivalente, pra imóveis, ao CPF/CNPJ pra pessoas: permite cruzar informação do mesmo imóvel entre diferentes cartórios e municípios sem depender da matrícula local de cada um. É útil para sistemas de cartório, due diligence imobiliária e integrações com bases da Receita Federal e prefeituras.
+Use o validador de CBI/SINTER para conferir o dígito verificador com decodificação em Base 32 de Crockford, e o gerador para criar códigos de exemplo, em JavaScript, TypeScript e Node.js com a validation-br. O CIB (Código Imobiliário Brasileiro) é o identificador único de um imóvel em nível nacional, criado pelo SINTER (Sistema Nacional de Gestão de Informações Territoriais, gerido pela Receita Federal). Ele é o equivalente, para imóveis, ao CPF/CNPJ para pessoas, e permite cruzar informação do mesmo imóvel entre diferentes cartórios e municípios sem depender da matrícula local de cada um. É útil para sistemas de cartório, due diligence imobiliária e integrações com bases da Receita Federal e prefeituras.
 
 <DocPlayground
   placeholder="Digite um código CBI/SINTER para validar"
@@ -36,6 +36,15 @@ exemplo.toString();
 
 // Calcular o DV a partir dos 7 primeiros caracteres
 CBISinter.checksum('41DNR43'); // -> '3'
+```
+
+## Gerar CIB/SINTER
+
+Para gerar um CIB de teste, use `CBISinter.fake()`: o código tem 7 caracteres na Base 32 de Crockford mais o dígito verificador correto, mas é fictício e não aponta para nenhum imóvel real. Serve para testes, seeds e fixtures. Lembre que o DV nunca será "Z", pois o resto da divisão por 31 chega no máximo a 30.
+
+```js
+const cib = CBISinter.fake();
+cib.mask(); // -> 'XXXXXXX-X'
 ```
 
 ## Como o cálculo é feito

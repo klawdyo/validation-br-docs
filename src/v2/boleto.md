@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: Boleto — linha digitável e código de barras
-description: Valide boleto bancário em JavaScript ou TypeScript, convertendo entre linha digitável e código de barras e extraindo banco, valor e vencimento.
+title: Validador e gerador de boleto: linha digitável
+description: Valide e gere boleto bancário em JavaScript e TypeScript: gerar linha digitável e código de barras, converter formatos e extrair banco, valor e vencimento.
 ---
 
 # Boleto
 
 Valide boleto bancário com JavaScript e TypeScript.
 
-Use o validador de boleto para converter entre linha digitável e código de barras, extraia banco, valor e vencimento, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. Boleto bancário é o meio de cobrança e pagamento mais usado no Brasil fora de cartão e Pix. O validador entende tanto a **linha digitável** (47 dígitos, a sequência impressa pra digitar manualmente) quanto o **código de barras** (44 dígitos), convertendo entre os dois formatos e também expondo campos já decompostos: banco, valor, data de vencimento e o "campo livre".
+Use o validador de boleto para conferir a linha digitável e o código de barras, e o gerador para criar um boleto de exemplo em JavaScript, TypeScript e Node.js com a validation-br. Boleto bancário é o meio de cobrança e pagamento mais usado no Brasil fora de cartão e Pix. A biblioteca entende tanto a **linha digitável** (47 dígitos, a sequência impressa pra digitar manualmente) quanto o **código de barras** (44 dígitos), converte entre os dois formatos e expõe os campos já decompostos: banco, valor, data de vencimento e o "campo livre".
 
 <DocPlayground
   placeholder="Digite uma linha digitável ou código de barras para validar"
@@ -48,6 +48,16 @@ Boleto.fake({ bank: '341', amount: 1234.56, expiresAt: new Date('2026-12-31') })
 
 // Calcular o DV geral a partir dos 43 dígitos do código de barras SEM o DV
 Boleto.checksum('3419167700001234568532494297019414080457407'); // -> '7'
+```
+
+## Gerar boleto
+
+Para gerar boleto de teste, use `Boleto.fake()`: ele devolve uma linha digitável com os dígitos verificadores corretos, mas fictícia, sem nenhum título real por trás. Serve para testes, seeds e fixtures. Dá para escolher banco, valor e vencimento pelas opções `bank`, `amount` e `expiresAt`, e converter o resultado para linha digitável ou código de barras conforme precisar.
+
+```js
+const boleto = Boleto.fake({ bank: '341', amount: 99.9 });
+boleto.mask();      // -> linha digitável com máscara
+boleto.toBarcode(); // -> código de barras (44 dígitos)
 ```
 
 ## Como o cálculo é feito

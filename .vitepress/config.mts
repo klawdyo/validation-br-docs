@@ -16,6 +16,10 @@ export default defineConfig({
 
   title: Shared.name,
   description: Shared.description,
+  // Idioma do conteúdo: define o <html lang> (o padrão do VitePress é en-US)
+  lang: 'pt-BR',
+  // Sufixo da marca no <title>; a home usa só o nome do site
+  titleTemplate: `:title | ${Shared.name}`,
   cleanUrls: true,
   // Índices de subpasta (index.md) são servidos sem barra final na Vercel (cleanUrls: true)
   ignoreDeadLinks: [/^\/(v1|blog|v2\/integrations|v2\/standard-schema)$/],
@@ -49,7 +53,9 @@ export default defineConfig({
     const canonicalPath = clean ? `/${clean}` : '/';
     const canonicalUrl = `${Shared.url.replace(/\/$/, '')}${canonicalPath}`;
 
-    const pageTitle = pageData.frontmatter.title || title || Shared.name;
+    const baseTitle = pageData.frontmatter.title || title || Shared.name;
+    // Mantém og:title e twitter:title iguais ao <title>, sem duplicar a marca
+    const pageTitle = baseTitle.includes(Shared.name) ? baseTitle : `${baseTitle} | ${Shared.name}`;
     const pageDescription = pageData.frontmatter.description || description || Shared.description;
     const isBlogPost = clean.startsWith('blog/') && clean !== 'blog';
     const coverPath = typeof pageData.frontmatter.cover === 'string' ? pageData.frontmatter.cover : '/logo-light.jpg';
