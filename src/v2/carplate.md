@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: Placa de veículo — formato antigo e Mercosul
-description: Valide placas de veículo no formato antigo e no padrão Mercosul com JavaScript ou TypeScript, e gere placas de exemplo para testes em Node.js.
+title: Validador e gerador de placa de carro: Mercosul
+description: Valide placa de carro no formato antigo e no padrão Mercosul e use o gerador de placas para testes, em JavaScript, TypeScript e Node.js.
 ---
 
 # Placa (CarPlate)
 
 Valide placa de veículo e gere placas de teste com JavaScript e TypeScript.
 
-Use o validador de placa de veículo para conferir o formato antigo e o padrão Mercosul, o gerador de placas automático para criar exemplos em testes, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. A placa identifica um veículo de forma única perante o DETRAN — o Brasil está em transição do formato antigo (AAA-0000) pro padrão Mercosul (AAA0A00), e o validador aceita os dois. Sistemas de gestão de frota, seguro veicular e consulta de multas de trânsito dependem desse identificador para localizar um veículo específico.
+Use o validador de placa de veículo para conferir o formato antigo e o padrão Mercosul, e o gerador de placa de carro para criar exemplos em testes, em JavaScript, TypeScript e Node.js com a validation-br. A placa identifica um veículo de forma única perante o DETRAN. O Brasil está em transição do formato antigo (AAA-0000) para o padrão Mercosul (AAA0A00), e o validador aceita os dois. Sistemas de gestão de frota, seguro veicular e consulta de multas de trânsito dependem desse identificador para localizar um veículo específico.
 
 <DocPlayground
   placeholder="Digite uma placa para validar"
@@ -36,6 +36,15 @@ const fake = CarPlate.fake();
 fake.mask();
 
 // CarPlate.checksum() lança exceção — placas não têm dígito verificador
+```
+
+## Gerador de placa de carro
+
+Para gerar placa de carro de teste, use `CarPlate.fake()`: ela devolve uma placa fictícia no formato Mercosul, válida na estrutura mas sem veículo associado. Serve para testes, seeds e fixtures. Placas não têm dígito verificador, então a validação é só de formato, e `CarPlate.checksum()` lança exceção.
+
+```js
+const placa = CarPlate.fake();
+placa.mask(); // -> 'ABC-1D23' (formato Mercosul)
 ```
 
 ## Como a validação é feita

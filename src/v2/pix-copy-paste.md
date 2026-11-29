@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: Pix Copia e Cola — validação do BR Code
-description: Valide o payload Pix Copia e Cola (BR Code) em JavaScript ou TypeScript, conferindo o formato EMV e o CRC16 ao final da string.
+title: Pix Copia e Cola: validar BR Code e exemplo para testes
+description: Valide o Pix Copia e Cola (BR Code) em JavaScript, TypeScript e Node.js, com conferência do formato EMV e do CRC16. Veja como obter um código de teste.
 ---
 
 # PIX Copy/Paste (BETA)
 
 Valide Pix Copia e Cola (BR Code) com JavaScript e TypeScript.
 
-Use o validador de Pix Copia e Cola para conferir o formato EMV e o CRC16 ao final da string, com implementação completa em JavaScript, TypeScript e Node.js na validation-br. É o texto que aparece quando alguém copia um Pix pra colar em outro app — não é a chave em si, é o código completo (BR Code) que já carrega valor, beneficiário e outras informações do pagamento. Aplicativos bancários geram esse texto ao criar uma cobrança, e é isso que costuma ser colado em um campo "Pix Copia e Cola" para efetuar o pagamento.
+Use o validador de Pix Copia e Cola para conferir o formato EMV e o CRC16 ao final da string, com implementação completa em JavaScript, TypeScript e Node.js na validation-br. É o texto que aparece quando alguém copia um Pix para colar em outro app. Não é a chave em si, e sim o código completo (BR Code), que já carrega valor, beneficiário e outras informações do pagamento. Aplicativos bancários geram esse texto ao criar uma cobrança, e é ele que costuma ser colado em um campo "Pix Copia e Cola" para efetuar o pagamento.
 
 <Callout type="warning" badge="Beta">
   Esta funcionalidade está em <strong>beta</strong> e não é recomendada
@@ -24,6 +24,14 @@ Use o validador de Pix Copia e Cola para conferir o formato EMV e o CRC16 ao fin
   :validate="handleValidate"
   :generate="handleGenerate"
 />
+
+## Gerar Pix Copia e Cola
+
+Quem procura um gerador de Pix Copia e Cola para testes precisa saber de uma limitação: `PixCopyPaste` não possui `fake()`, porque o CRC16 depende de todo o restante do payload e um código aleatório não passaria na validação. Para gerar um código de teste, crie uma cobrança no app do seu banco ou no seu PSP, ou use o exemplo fixo do playground desta página. Em seguida, valide o resultado com a classe:
+
+```js
+const copyPaste = new PixCopyPaste(codigoGerado); // lança se inválido
+```
 
 ## Exemplos (API)
 

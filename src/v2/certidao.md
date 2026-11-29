@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: Certidão — matrícula padrão CNJ (SIRC)
-description: Valide a matrícula de certidão de cartório no padrão nacional CNJ com JavaScript ou TypeScript, cobrindo nascimento, casamento, óbito e mais.
+title: Validador e gerador de certidão: matrícula CNJ
+description: Valide e gere certidão de nascimento, casamento ou óbito no padrão de matrícula do CNJ, em JavaScript, TypeScript e Node.js, com a validation-br.
 ---
 
 # Certidão
 
 Valide matrícula de certidão CNJ com JavaScript e TypeScript.
 
-Use o validador de certidão para conferir a matrícula no padrão nacional do CNJ (SIRC), cobrindo nascimento, casamento, óbito e mais, com implementação completa em JavaScript, TypeScript e Node.js na validation-br. É o número de matrícula de uma certidão de cartório no padrão nacional do CNJ — permite localizar e conferir a autenticidade da certidão em qualquer cartório do país, através do Sistema de Registro Civil, sem depender do cartório de origem. É comum em processos de habilitação de casamento, inventários e qualquer trâmite que exija comprovar um registro civil já existente.
+Use o validador de certidão para conferir a matrícula no padrão nacional do CNJ (SIRC), e o gerador para criar certidões de exemplo de nascimento, casamento, óbito e outros livros, em JavaScript, TypeScript e Node.js com a validation-br. A matrícula é o número de uma certidão de cartório e permite localizar e conferir a autenticidade do documento em qualquer cartório do país, por meio do Sistema de Registro Civil, sem depender do cartório de origem. É comum em processos de habilitação de casamento, inventários e qualquer trâmite que exija comprovar um registro civil já existente.
 
 <DocPlayground
   placeholder="Digite uma matrícula de certidão para validar"
@@ -63,6 +63,17 @@ Certidao.checksum('827660015520261654035919727867'); // -> '31'
 | `55` | Registro Civil das Pessoas Naturais |
 | `56` | Registro de Contratos Marítimos |
 | `57` | Registro de Distribuição |
+
+## Gerar certidão
+
+Para gerar certidão de teste, use `Certidao.fake()`: a matrícula tem estrutura e dígitos verificadores corretos, mas é fictícia e não existe em nenhum cartório. É útil em testes, seeds e fixtures. Dá para escolher o tipo de livro e o serviço com `CertidaoTipoLivro` e `CertidaoServico`, conforme as tabelas abaixo, como na geração de uma certidão de nascimento.
+
+```js
+Certidao.fake({
+  tipoLivro: CertidaoTipoLivro.Nascimento,
+  servico: CertidaoServico.RegistroCivilPessoasNaturais,
+});
+```
 
 ## Como o cálculo é feito
 

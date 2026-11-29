@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: Chave Pix — CPF, CNPJ, e-mail, telefone ou EVP
-description: Valide qualquer chave Pix em JavaScript ou TypeScript, com reconhecimento automático entre CPF, CNPJ, e-mail, telefone e chave aleatória (EVP).
+title: Chave Pix: validador e gerador de chave (CPF, e-mail, EVP)
+description: Valide e gere chave Pix em JavaScript, TypeScript e Node.js, com reconhecimento automático de CPF, CNPJ, e-mail, telefone e chave aleatória (EVP).
 ---
 
 # PIX Key
 
-Valide chave Pix com reconhecimento automático em JavaScript e TypeScript.
+Valide e gere chave Pix com reconhecimento automático em JavaScript e TypeScript.
 
-Use o validador de chave Pix para reconhecer automaticamente CPF, CNPJ, e-mail, telefone ou chave aleatória (EVP), com implementação completa em JavaScript, TypeScript e Node.js na validation-br. Chave Pix é o apelido que identifica uma conta bancária pro Pix, e esse validador identifica sozinho qual desses tipos foi informado. É o validador mais indicado para campos genéricos de "chave Pix" em formulários de pagamento, já que evita ter que perguntar ao usuário qual tipo de chave ele está informando.
+Use o validador de chave Pix para reconhecer automaticamente CPF, CNPJ, e-mail, telefone ou chave aleatória (EVP), e o gerador de chave Pix para criar valores de teste, com implementação completa em JavaScript, TypeScript e Node.js na validation-br. A chave Pix é o apelido que identifica uma conta bancária no Pix, e o validador descobre sozinho qual desses tipos foi informado. É o mais indicado para campos genéricos de "chave Pix" em formulários de pagamento, já que evita perguntar ao usuário qual tipo de chave ele está informando.
 
 <DocPlayground
   placeholder="Digite uma chave Pix para validar"
@@ -38,6 +38,16 @@ Cada tipo de chave é validado internamente por um validador próprio, com suas 
 
 ```text
 O PixKey testa o valor contra os validadores disponíveis (isCPF, isCNPJ, isUUID pro EVP, isEmail e isPhone) — o primeiro que casar define o `type`, exposto com o valor do enum `PixKeys`.
+```
+
+## Gerar chave Pix
+
+Para gerar uma chave Pix de teste, use `PixKey.fake()` e escolha o tipo com a opção `type`, como `cpf`, `cnpj` ou `evp`. Sem tipo, um tipo aleatório é sorteado. O valor gerado é válido na estrutura e nos dígitos, mas fictício: não está cadastrado em nenhuma conta. Serve para testes, seeds e fixtures. A chave aleatória (EVP) gerada é um UUID versão 4.
+
+```js
+PixKey.fake({ type: 'cpf' }).toString()
+PixKey.fake({ type: 'evp' }).toString()
+PixKey.fake().toString() // tipo aleatório
 ```
 
 ## Exemplos (API)

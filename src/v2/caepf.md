@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: CAEPF — cadastro de atividade econômica
-description: Valide o CAEPF em JavaScript ou TypeScript, o cadastro de atividade econômica de pessoa física sem CNPJ, com cálculo dos dígitos verificadores.
+title: Validador e gerador de CAEPF para JavaScript
+description: Valide e gere CAEPF em JavaScript e TypeScript: o cadastro de atividade econômica de pessoa física, com cálculo dos dígitos verificadores em Node.js.
 ---
 
 # CAEPF
 
 Valide CAEPF com JavaScript e TypeScript.
 
-Use o validador de CAEPF para conferir o cálculo dos dígitos verificadores do cadastro de atividade econômica de pessoa física, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. CAEPF identifica, perante a Receita Federal, uma atividade econômica exercida por uma pessoa física que não tem CNPJ — o caso mais comum é produtor rural e segurado especial (quem trabalha em regime de economia familiar na agricultura, sem ser empregado nem ter empresa constituída). Substituiu o antigo cadastro CEI da Receita/INSS. É usado em declarações à Receita Federal, GFIP/eSocial e outros sistemas que precisam identificar a atividade rural separadamente do CPF da pessoa.
+Use o validador de CAEPF para conferir os dígitos verificadores do cadastro de atividade econômica de pessoa física, e o gerador para criar números de exemplo, em JavaScript, TypeScript e Node.js com a validation-br. O CAEPF identifica, perante a Receita Federal, uma atividade econômica exercida por uma pessoa física que não tem CNPJ. O caso mais comum é o de produtor rural e segurado especial (quem trabalha em regime de economia familiar na agricultura, sem ser empregado nem ter empresa constituída). Ele substituiu o antigo cadastro CEI da Receita/INSS e é usado em declarações à Receita Federal, GFIP/eSocial e outros sistemas que precisam identificar a atividade rural separadamente do CPF da pessoa.
 
 <DocPlayground
   placeholder="Digite um CAEPF para validar"
@@ -36,6 +36,15 @@ exemplo.toString();
 
 // Calcular o DV a partir dos 12 primeiros dígitos (base do CPF + número de ordem)
 CAEPF.checksum('411422600001'); // -> '01'
+```
+
+## Gerar CAEPF
+
+Para gerar CAEPF de teste, use `CAEPF.fake()`: o número tem a estrutura e os dígitos verificadores corretos, mas é fictício e não corresponde a nenhuma atividade cadastrada. É útil em testes, seeds e fixtures. Se precisar montar o número manualmente, `CAEPF.checksum()` calcula o DV a partir dos 12 primeiros dígitos.
+
+```js
+const caepf = CAEPF.fake();
+caepf.mask(); // -> '000.000.000/000-00'
 ```
 
 ## Como o cálculo é feito

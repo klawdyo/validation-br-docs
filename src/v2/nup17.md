@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: NUP17 — protocolo do Governo Federal
-description: Valide o Número Único de Protocolo (NUP17) em JavaScript, confira o dígito verificador e gere exemplos válidos para testar sistemas do governo.
+title: NUP17: validador e gerador de número de protocolo
+description: Validador e gerador de NUP17 (protocolo do Governo Federal) para JavaScript, TypeScript e Node.js: confira o dígito verificador e gere números de teste.
 ---
 
 # NUP17
 
 Valide NUP17 e gere protocolos de teste com JavaScript e TypeScript.
 
-Use o validador de NUP17 para conferir o formato e o dígito verificador do Número Único de Protocolo, e gere exemplos válidos para testar integrações com sistemas do governo em JavaScript, TypeScript e Node.js com a validation-br. NUP17 identifica um processo ou protocolo dentro dos órgãos do Governo Federal — permite acompanhar o mesmo processo em qualquer sistema do Executivo, não só no órgão de origem. O formato substituiu numerações internas que cada órgão usava separadamente, padronizando o protocolo em toda a administração pública federal.
+Use o validador de NUP17 para conferir o formato e o dígito verificador do Número Único de Protocolo, e o gerador de NUP17 para criar números válidos em testes de integração com sistemas do governo, tudo em JavaScript, TypeScript e Node.js com a validation-br. O NUP17 identifica um processo ou protocolo nos órgãos do Governo Federal e permite acompanhar o mesmo processo em qualquer sistema do Executivo, não só no órgão de origem. O formato substituiu as numerações internas que cada órgão usava separadamente e padronizou o protocolo em toda a administração pública federal.
 
 <DocPlayground
   placeholder="Digite um NUP17 para validar"
@@ -18,6 +18,16 @@ Use o validador de NUP17 para conferir o formato e o dígito verificador do Núm
   :validate="handleValidate"
   :generate="handleGenerate"
 />
+
+## Gerar NUP17
+
+Para gerar um NUP17 de teste, use `NUP17.fake()`. O número retornado tem estrutura e dígitos verificadores corretos, mas é fictício: não aponta para nenhum protocolo real. Serve para testes, seeds e fixtures de sistemas que recebem esse número.
+
+```js
+const exemplo = NUP17.fake();
+exemplo.toString(); // 17 dígitos, sem máscara
+exemplo.mask();     // no formato 00000.000000/0000-00
+```
 
 ## Exemplos (API)
 
