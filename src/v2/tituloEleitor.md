@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: Título de Eleitor — validação em JavaScript
-description: Valide o Título de Eleitor em JavaScript ou TypeScript, confira os dois dígitos verificadores e gere títulos de exemplo para testes automatizados.
+title: Título de Eleitor: validador e gerador de título
+description: Valide o Título de Eleitor e use o gerador de título de eleitor para criar números de teste em JavaScript, TypeScript e Node.js, com os dois dígitos.
 ---
 
 # Título de Eleitor
 
 Valide Título de Eleitor e gere números de teste com JavaScript e TypeScript.
 
-Use o validador de Título de Eleitor para conferir os dois dígitos verificadores, o gerador de títulos automático para criar exemplos em testes automatizados, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. É o documento que comprova o registro de um eleitor perante a Justiça Eleitoral e o habilita a votar — também aceito como identificação em diversos serviços. É emitido pelo TSE e costuma ser exigido em concursos públicos, cadastros de programas sociais e outros serviços que pedem comprovação de situação eleitoral regular.
+Use o validador de Título de Eleitor para conferir os dois dígitos verificadores, ou o gerador de título de eleitor para criar exemplos em testes automatizados, com implementação completa em JavaScript, TypeScript e Node.js na validation-br. É o documento que comprova o registro de um eleitor perante a Justiça Eleitoral e o habilita a votar, também aceito como identificação em diversos serviços. É emitido pelo TSE e costuma ser exigido em concursos públicos, cadastros de programas sociais e outros serviços que pedem comprovação de situação eleitoral regular.
 
 <DocPlayground
   placeholder="Digite um Título de Eleitor para validar"
@@ -36,6 +36,16 @@ exemplo.mask();
 
 // Calcular checksum (10 primeiros dígitos: 8 sequenciais + 2 da UF)
 TituloEleitor.checksum('5250288816'); // -> '94'
+```
+
+## Gerar título de eleitor
+
+Para gerar um título de eleitor válido em JavaScript, use `TituloEleitor.fake()`. O número de 12 dígitos passa na validação dos dois dígitos verificadores, mas é fictício e não pertence a nenhum eleitor, então serve para testes, seeds e fixtures. Com `mask()`, o título sai formatado, como `5250.2888.1694`.
+
+```js
+import { TituloEleitor } from 'validation-br/tituloEleitor';
+
+const titulo = TituloEleitor.fake().mask();
 ```
 
 ## Como o cálculo é feito

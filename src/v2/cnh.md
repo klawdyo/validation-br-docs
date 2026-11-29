@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: CNH — validação da Carteira de Habilitação
-description: Valide a CNH em JavaScript ou TypeScript, confira os dois dígitos verificadores da Carteira Nacional de Habilitação e gere exemplos para testes.
+title: CNH: validador e gerador de CNH em JavaScript
+description: Valide a CNH e use o gerador de CNH para gerar números válidos de teste em JavaScript, TypeScript e Node.js, com os dois dígitos verificadores.
 ---
 
 # CNH
 
 Valide CNH e gere números de teste com JavaScript e TypeScript.
 
-Use o validador de CNH para conferir os dois dígitos verificadores da Carteira Nacional de Habilitação, o gerador automático para criar exemplos em testes, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. A CNH é o documento que autoriza alguém a dirigir veículos no Brasil, emitido pelo DETRAN — o número de registro é único por condutor. É exigido em locadoras de veículos, apps de transporte e qualquer cadastro que precise confirmar que a pessoa está habilitada a dirigir.
+Com a validation-br você usa o validador de CNH para conferir os dois dígitos verificadores da Carteira Nacional de Habilitação e o gerador de CNH para criar exemplos em testes, tudo em JavaScript, TypeScript e Node.js. A CNH é o documento que autoriza alguém a dirigir veículos no Brasil, emitido pelo DETRAN, e o número de registro é único por condutor. É exigida em locadoras de veículos, apps de transporte e qualquer cadastro que precise confirmar que a pessoa está habilitada a dirigir.
 
 <DocPlayground
   placeholder="Digite uma CNH para validar"
@@ -18,6 +18,17 @@ Use o validador de CNH para conferir os dois dígitos verificadores da Carteira 
   :validate="handleValidate"
   :generate="handleGenerate"
 />
+
+## Gerar CNH
+
+Para gerar CNH em JavaScript, use `CNH.fake()`. O número retornado tem os dois dígitos verificadores válidos, mas não pertence a nenhum condutor, por isso é ideal para testes, seeds e fixtures. Se precisar do formato com hífen, use `mask()`.
+
+```js
+import { CNH } from 'validation-br/cnh';
+
+CNH.fake().toString(); // só os dígitos
+CNH.fake().mask();     // com hífen
+```
 
 ## Exemplos (API)
 

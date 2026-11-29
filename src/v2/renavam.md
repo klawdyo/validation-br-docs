@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: RENAVAM — validação de registro de veículo
-description: Valide o RENAVAM em JavaScript ou TypeScript, confira o dígito verificador do registro nacional de veículos e gere exemplos para testes.
+title: RENAVAM: validador e gerador de RENAVAM para testes
+description: Valide o RENAVAM e use o gerador de RENAVAM para criar números de teste em JavaScript, TypeScript e Node.js, com conferência do dígito verificador.
 ---
 
 # RENAVAM
 
 Valide RENAVAM e gere números de teste com JavaScript e TypeScript.
 
-Use o validador de RENAVAM para conferir o dígito verificador do registro nacional de veículos, o gerador automático para criar exemplos em testes, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. RENAVAM é o registro nacional de um veículo no DETRAN — é único por veículo e acompanha ele mesmo que a placa, o dono ou o estado mudem. É usado em consultas de multas, IPVA, licenciamento e transferências de propriedade, sempre vinculado ao mesmo veículo ao longo da vida dele.
+Use o validador de RENAVAM para conferir o dígito verificador do registro nacional de veículos, ou o gerador de RENAVAM para criar números de teste, com implementação completa em JavaScript, TypeScript e Node.js na validation-br. O RENAVAM é o registro nacional de um veículo no DETRAN, único por veículo, e acompanha o carro ou a moto mesmo que a placa, o dono ou o estado mudem. É usado em consultas de multas, IPVA, licenciamento e transferências de propriedade.
 
 <DocPlayground
   placeholder="Digite um RENAVAM para validar"
@@ -36,6 +36,16 @@ exemplo.mask();
 
 // Calcular checksum a partir dos 10 primeiros dígitos
 Renavam.checksum('9505984597'); // -> '6'
+```
+
+## Gerar RENAVAM
+
+Para gerar um RENAVAM válido em JavaScript, use `Renavam.fake()`. O número tem 11 dígitos com o dígito verificador correto, mas é fictício e não pertence a nenhum veículo, então serve para testes, seeds e fixtures. O método `mask()` devolve o formato com hífen, como `9505984597-6`.
+
+```js
+import { Renavam } from 'validation-br/renavam';
+
+const renavam = Renavam.fake().mask();
 ```
 
 ## Como o cálculo é feito

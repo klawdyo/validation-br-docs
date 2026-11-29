@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: CNPJ — validação numérica e alfanumérica
-description: Valide, formate e gere CNPJ em JavaScript ou TypeScript, incluindo o novo CNPJ alfanumérico, com suporte completo a Node.js e ao navegador.
+title: CNPJ: validador e gerador de CNPJ em JavaScript
+description: Valide CNPJ numérico e alfanumérico e use o gerador de CNPJ para gerar números válidos de teste em JavaScript, TypeScript e Node.js.
 ---
 
 # CNPJ
 
 Valide CNPJ e gere números de teste com JavaScript e TypeScript.
 
-Use o validador de CNPJ para conferir o dígito verificador (numérico e alfanumérico), o gerador de CNPJ automático para criar números fake em testes e seeds, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. O CNPJ identifica uma empresa (ou outra entidade jurídica) perante a Receita Federal — é o CPF das pessoas jurídicas, exigido pra abrir conta bancária, emitir nota fiscal e formalizar qualquer contrato empresarial. Por ser um dos documentos mais validados em sistemas de cadastro empresarial, contar com uma biblioteca testada e com tipagem completa ajuda a evitar implementações caseiras do cálculo do dígito verificador.
+Com a validation-br você usa o validador de CNPJ para conferir o dígito verificador (numérico e alfanumérico) e o gerador de CNPJ para criar números fake em testes e seeds, tudo em JavaScript, TypeScript e Node.js. O CNPJ identifica uma empresa (ou outra entidade jurídica) perante a Receita Federal e é o CPF das pessoas jurídicas, exigido pra abrir conta bancária, emitir nota fiscal e formalizar qualquer contrato empresarial. Por ser um dos documentos mais validados em sistemas de cadastro empresarial, contar com uma biblioteca testada e com tipagem completa ajuda a evitar implementações caseiras do cálculo do dígito verificador.
 
 <Callout type="new">
   <strong>validation-br suporta CNPJ alfanumérico.</strong> A partir da
@@ -27,6 +27,17 @@ Use o validador de CNPJ para conferir o dígito verificador (numérico e alfanum
   :validate="handleValidate"
   :generate="handleGenerate"
 />
+
+## Gerar CNPJ
+
+Para gerar CNPJ em JavaScript, use `CNPJ.fake()`. O número tem dígitos verificadores válidos, mas não pertence a nenhuma empresa, então serve para testes, seeds e fixtures. Para o novo formato com letras e números, passe `{ alphanumeric: true }`, e use `mask()` para obter o formato `00.000.000/0000-00`.
+
+```js
+import { CNPJ } from 'validation-br/cnpj';
+
+CNPJ.fake().mask();                       // CNPJ numérico
+CNPJ.fake({ alphanumeric: true }).mask(); // CNPJ alfanumérico
+```
 
 ## Exemplos (API)
 

@@ -1,14 +1,14 @@
 ---
 outline: deep
-title: Rastreio postal — código padrão UPU
-description: Valide o código de rastreamento dos Correios em JavaScript ou TypeScript, no padrão internacional UPU, com cálculo do dígito verificador.
+title: Código de Rastreio Postal: validador e gerador (UPU)
+description: Valide e gere código de rastreio dos Correios em JavaScript, TypeScript e Node.js, com cálculo do dígito verificador no padrão internacional UPU.
 ---
 
 # Código de Rastreamento Postal
 
 Valide código de rastreio postal UPU com JavaScript e TypeScript.
 
-Use o validador de rastreamento postal para conferir o cálculo do dígito verificador no padrão internacional UPU, com implementação completa em JavaScript, TypeScript e Node.js na validation-br. É o código que os Correios (e outras transportadoras que seguem o padrão internacional UPU) usam pra rastrear uma encomenda do envio até a entrega. Esse formato de 13 caracteres é um padrão internacional definido pela UPU (União Postal Universal), então o mesmo validador funciona tanto para envios nacionais quanto internacionais rastreados pelos Correios.
+Use o validador de código de rastreio para conferir o dígito verificador no padrão UPU, ou o gerador de código de rastreio para criar exemplos de teste, com implementação completa em JavaScript, TypeScript e Node.js na validation-br. É o código que os Correios (e outras transportadoras que seguem o padrão UPU) usam para rastrear uma encomenda do envio até a entrega. Esse formato de 13 caracteres é definido pela UPU (União Postal Universal), então o mesmo validador funciona tanto para envios nacionais quanto internacionais rastreados pelos Correios.
 
 <DocPlayground
   placeholder="Digite um código de rastreamento para validar"
@@ -36,6 +36,16 @@ exemplo.toString();
 
 // Calcular checksum a partir dos 8 dígitos do meio
 PostalTrackCode.checksum('71825242'); // -> '3'
+```
+
+## Gerar código de rastreio
+
+Para gerar um código de rastreio válido em JavaScript, use `PostalTrackCode.fake()`. O resultado tem a estrutura correta de 13 caracteres e o dígito verificador certo, mas não corresponde a nenhuma encomenda real: serve para testes, seeds e fixtures. Se precisar só do dígito, `PostalTrackCode.checksum()` calcula o DV a partir dos 8 dígitos do meio.
+
+```js
+import { PostalTrackCode } from 'validation-br/postal-track-code';
+
+const codigo = PostalTrackCode.fake().toString();
 ```
 
 ## Como o cálculo é feito
