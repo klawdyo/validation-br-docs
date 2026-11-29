@@ -1,5 +1,5 @@
 ---
-title: Instalação — validation-br via npm, yarn ou pnpm
+title: Instalação via npm, yarn ou pnpm
 description: Como instalar a validation-br, biblioteca JavaScript e TypeScript para validar documentos brasileiros, via npm, yarn ou pnpm em projetos Node.js.
 ---
 
