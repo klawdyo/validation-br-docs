@@ -29,8 +29,8 @@ São 8 caracteres: 7 de base, com letras e números, e 1 dígito verificador. A 
 As letras seguem a Base 32 de Crockford, um alfabeto feito para códigos que pessoas precisam ler e digitar:
 
 - não há diferença entre maiúsculas e minúsculas;
-- as letras `I`, `L`, `O` e `U` não fazem parte dele;
-- na leitura, `I` e `L` valem como `1`, e `O` vale como `0`.
+- as letras `I`, `L`, `O` e `U` não fazem parte dele, e nenhum código é emitido com elas;
+- o manual da Receita diz que, na leitura, `I` e `L` valem `1` e `O` vale `0`, para converter cadastros antigos digitados à mão. A conversão é feita antes de validar: um código com essas letras é inválido.
 
 ## Validando
 
@@ -95,7 +95,7 @@ A soma é 437, e o resto de 437 por 31 é 3. Como o valor 3 corresponde ao carac
 CBISinter.checksum('41DNR43') // -> '3'
 ```
 
-A [documentação](/v2/cbi_sinter) tem um diagrama com a conta completa.
+A [documentação](/v2/cib) tem um diagrama com a conta completa.
 
 ## No banco de dados e no formulário
 
@@ -111,7 +111,7 @@ A validação é local e não consulta o SINTER.
 
 ## Links
 
-- [Documentação do validador de CBI/SINTER](/v2/cbi_sinter)
+- [Documentação do validador de CBI/SINTER](/v2/cib)
 - [Pacote no npm](https://npmjs.com/package/validation-br)
 - [Repositório no GitHub](https://github.com/klawdyo/validation-br)
 

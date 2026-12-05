@@ -112,7 +112,7 @@ const companySchema = z.object({
 
 O `isCNPJ` já aceita o CNPJ alfanumérico.
 
-## Standard Schema ou isX?
+## Standard Schema ou isCPF?
 
 | Situação | O que usar |
 | --- | --- |
