@@ -5,7 +5,7 @@
         <div class="hh-meta">
           <span class="hh-pkg">validation-br</span>
           <span class="hh-sep" aria-hidden="true">·</span>
-          <a href="/v2/install" class="hh-version">v2.2.0</a>
+          <a href="/v2/install" class="hh-version">v2.6.0</a>
           <span class="hh-sep" aria-hidden="true">·</span>
           <span class="hh-spec">TypeScript · 0 dependências</span>
         </div>
@@ -15,9 +15,9 @@
         </h1>
 
         <p class="hh-tagline">
-          CPF, CNPJ alfanumérico, CNH, PIS/PASEP, Boleto, Chave Pix, Título de Eleitor,
+          Gere e valide Pix, CPF, CNPJ alfanumérico, CNH, PIS/PASEP, Boleto, Título de Eleitor,
           RENAVAM, processos judiciais e mais — Value Objects imutáveis, ofuscação LGPD,
-          Standard Schema v1 e zero dependências.
+          dados válidos para testes e zero dependências.
         </p>
 
         <div class="hh-installer">
@@ -51,7 +51,7 @@
 
         <div class="hh-actions">
           <a href="/v2/install" class="hh-btn hh-btn-primary">
-            Começar na v2.2.0
+            Começar na v2.6.0
             <span aria-hidden="true">→</span>
           </a>
           <a href="#o-que-valida" class="hh-btn hh-btn-secondary">
@@ -85,7 +85,7 @@
               <dd>21</dd>
             </div>
             <div class="hh-ledger-item">
-              <dt>Integrações</dt>
+              <dt>Exemplos de integração</dt>
               <dd>16</dd>
             </div>
             <div class="hh-ledger-item">

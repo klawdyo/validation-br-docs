@@ -7,7 +7,7 @@
           :key="`${lib.slug}-${idx}`"
           :href="`/v2/integrations/${lib.slug}`"
           class="im-item"
-          :title="`Ver integração com ${lib.name}`"
+          :title="`Ver exemplo com ${lib.name}`"
           :aria-hidden="idx >= libraries.length ? 'true' : undefined"
           :tabindex="idx >= libraries.length ? -1 : undefined"
         >
@@ -29,7 +29,7 @@
 
     <div class="im-footer">
       <a href="/v2/integrations" class="im-all">
-        Ver todas as 16 integrações <span aria-hidden="true">→</span>
+        Ver os 16 exemplos de integração <span aria-hidden="true">→</span>
       </a>
       <a href="/v2/standard-schema" class="im-secondary">
         Ou use via Standard Schema v1 <span aria-hidden="true">→</span>

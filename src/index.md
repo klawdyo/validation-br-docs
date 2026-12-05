@@ -1,7 +1,7 @@
 ---
 layout: home
 title: validation-br — Valide documentos brasileiros em JavaScript e TypeScript
-description: Biblioteca TypeScript com zero dependências para validar, mascarar, ofuscar (LGPD) e gerar dados fake de 21 documentos brasileiros (CPF, CNPJ alfanumérico, CNH, Pix, Boleto, RENAVAM, NUP-17 e mais), com Value Objects imutáveis e Standard Schema v1.
+description: Biblioteca TypeScript com zero dependências para gerar e validar Pix, CPF, CNPJ alfanumérico, CNH, Boleto, RENAVAM e mais 15 documentos brasileiros, com máscara, ofuscação LGPD e dados válidos para testes.
 ---
 
 <HomeHero />
@@ -10,7 +10,7 @@ description: Biblioteca TypeScript com zero dependências para validar, mascarar
 
 <HomeSection title="API consistente">
   <template #description>
-    Use funções booleanas rápidas, <strong>Value Objects</strong> imutáveis com <code>.mask()</code> e <code>.redact()</code>, ou integre diretamente via <a href="/v2/standard-schema">Standard Schema v1</a>.
+    Todo documento segue o mesmo padrão: <code>CPF.isValid()</code> para validar, <code>new CPF()</code> com <code>.mask()</code> e <code>.redact()</code>, e <code>CPF.generate()</code> para gerar dados válidos para testes.
   </template>
 
 <HeroCode :code="heroCode" />
@@ -30,9 +30,9 @@ description: Biblioteca TypeScript com zero dependências para validar, mascarar
 
 </HomeSection>
 
-<HomeSection title="Suporte a integração com várias bibliotecas">
+<HomeSection title="Exemplos de integração com outras bibliotecas">
   <template #description>
-    Use <code>validation-br</code> diretamente com as principais ferramentas de schema e formulários do ecossistema JavaScript/TypeScript — ou sem <em>adapters</em> via <a href="/v2/standard-schema">Standard Schema v1</a>.
+    A <code>validation-br</code> não depende de nenhuma biblioteca. Veja exemplos de como usá-la com as principais ferramentas de schema e formulários do ecossistema JavaScript/TypeScript, ou sem <em>adapters</em> via <a href="/v2/standard-schema">Standard Schema v1</a>.
   </template>
 
 <IntegrationsMarquee />
@@ -64,471 +64,512 @@ description: Biblioteca TypeScript com zero dependências para validar, mascarar
 </section>
 
 <script setup lang="ts">
-const heroCode = `// Modo simples
-import { isCPF } from 'validation-br';
-isCPF('098.765.432-10'); // -> true
+const heroCode = `import { CPF } from 'validation-br/cpf';
 
-// Modo Value Object
-import { CPF } from 'validation-br/cpf';
-const cpf = new CPF('098.765.432-10');
-cpf.value;    // -> '09876543210'
-cpf.mask();   // -> '098.765.432-10'
-cpf.redact(); // -> '***.765.432-**'
+// Validar sem lançar exceção
+CPF.isValid('906.259.666-51');  // -> true
+CPF.isValid(' 906.259.666-51'); // -> false (espaço na ponta)
 
-// Modo Standard Schema (v1)
-import { cpfSchema } from 'validation-br/standard-schema';
-const schema = cpfSchema({ output: 'object' });`
+// Criar a instância (lança exceção se for inválido)
+const cpf = new CPF('906.259.666-51');
+cpf.value;    // -> '90625966651'
+cpf.mask();   // -> '906.259.666-51'
+cpf.redact(); // -> '***.259.666-**'
+
+// Gerar um CPF válido para testes
+const newCpf = CPF.generate();
+newCpf.mask(); // ex.: '340.311.239-06'`
 
 const alphaCode = `import { CNPJ } from 'validation-br/cnpj';
 
-// Gera um CNPJ alfanumérico de exemplo
-CNPJ.fake({ alphanumeric: true }).mask();
-// -> 'WX.BC2.1FX/0001-00'
+// Gerar um CNPJ alfanumérico para testes
+const newCnpj = CNPJ.generate({ alphanumeric: true });
+newCnpj.mask(); // ex.: '7V.T2G.WP8/0001-81'
 
-const cnpj = new CNPJ('WX.BC2.1FX/0001-00');
-cnpj.value;    // -> 'WXBC21FX000100'
-cnpj.redact(); // -> '**.***.1FX/0001-**'`
+// Validar e formatar
+CNPJ.isValid('7V.T2G.WP8/0001-81'); // -> true
+const cnpj = new CNPJ('7V.T2G.WP8/0001-81');
+cnpj.value;    // -> '7VT2GWP8000181'
+cnpj.redact(); // -> '**.***.WP8/0001-**'`
 
 const docsV2 = [
+  {
+    id: 'pix',
+    tag: 'Pix',
+    title: 'Pix',
+    details: '',
+    href: '/v2/pix',
+    code: `import { Pix } from 'validation-br/pix';
+
+// Gerar um Pix Copia e Cola (o mesmo texto do QR Code)
+const newPix = Pix.generate({
+  key: 'fulano@exemplo.com',
+  name: 'Fulano de Tal',
+  city: 'Brasília',
+  amount: 12.5,
+});
+newPix.value; // -> '00020126400014...6304D482'
+
+// Validar sem lançar exceção
+Pix.isValid(newPix.value); // -> true
+
+// Ler os campos de um código recebido
+const dados = Pix.parse(newPix.value);
+dados.name;   // -> 'Fulano de Tal'
+dados.amount; // -> '12.50'`,
+  },
   {
     id: 'cpf',
     tag: 'CPF',
     title: 'CPF',
-    details: 'Cálculo de dígito verificador, máscara, ofuscação LGPD e dados fake para testes.',
+    details: '',
     href: '/v2/cpf',
-    code: `// Modo simples
-import { isCPF } from 'validation-br';
-isCPF('280.012.389-38'); // -> true
+    code: `import { CPF } from 'validation-br/cpf';
 
-// Modo Value Object
-import { CPF } from 'validation-br/cpf';
+// Validar sem lançar exceção
+CPF.isValid('280.012.389-38'); // -> true
+
+// Criar a instância (lança exceção se for inválido)
 const cpf = new CPF('280.012.389-38');
 cpf.value;    // -> '28001238938'
 cpf.mask();   // -> '280.012.389-38'
 cpf.redact(); // -> '***.012.389-**'
 
-// Modo Standard Schema (v1)
-import { cpfSchema } from 'validation-br/standard-schema';
-const schema = cpfSchema({ output: 'value' });`,
+// Gerar um CPF para testes
+const newCpf = CPF.generate();
+newCpf.mask(); // ex.: '429.089.927-79'
+
+// Calcular o dígito verificador
+CPF.checksum('280012389'); // -> '38'`,
   },
   {
     id: 'cnpj',
     tag: 'CNPJ',
     title: 'CNPJ',
-    details: 'Numérico e alfanumérico — suporte ao formato que entra em vigor em 2026.',
+    details: '',
     href: '/v2/cnpj',
-    code: `// Modo simples
-import { isCNPJ } from 'validation-br';
-isCNPJ('55.585.709/0001-98'); // -> true
+    code: `import { CNPJ } from 'validation-br/cnpj';
 
-// Modo Value Object
-import { CNPJ } from 'validation-br/cnpj';
+// Validar sem lançar exceção
+CNPJ.isValid('55.585.709/0001-98'); // -> true
+
+// Criar a instância (lança exceção se for inválido)
 const cnpj = new CNPJ('55.585.709/0001-98');
 cnpj.value;    // -> '55585709000198'
 cnpj.mask();   // -> '55.585.709/0001-98'
 cnpj.redact(); // -> '**.***.709/0001-**'
 
-// Modo Standard Schema (v1)
-import { cnpjSchema } from 'validation-br/standard-schema';
-const schema = cnpjSchema({ output: 'masked' });`,
+// Gerar um CNPJ alfanumérico para testes
+const newCnpj = CNPJ.generate({ alphanumeric: true });
+newCnpj.mask(); // ex.: '35.T4H.3VU/0001-07'
+
+// Calcular o dígito verificador
+CNPJ.checksum('555857090001'); // -> '98'`,
   },
   {
     id: 'cnh',
     tag: 'CNH',
     title: 'CNH',
-    details: 'Validação da Carteira Nacional de Habilitação.',
+    details: '',
     href: '/v2/cnh',
-    code: `// Modo simples
-import { isCNH } from 'validation-br';
-isCNH('62472927637'); // -> true
+    code: `import { CNH } from 'validation-br/cnh';
 
-// Modo Value Object
-import { CNH } from 'validation-br/cnh';
+// Validar sem lançar exceção
+CNH.isValid('624729276-37'); // -> true
+
+// Criar a instância (lança exceção se for inválido)
 const cnh = new CNH('624729276-37');
 cnh.value;    // -> '62472927637'
 cnh.mask();   // -> '624729276-37'
 cnh.redact(); // -> '******276-**'
 
-// Modo Standard Schema (v1)
-import { cnhSchema } from 'validation-br/standard-schema';
-const schema = cnhSchema({ output: 'value' });`,
+// Gerar uma CNH para testes
+const newCnh = CNH.generate();
+newCnh.mask(); // ex.: '060219580-02'
+
+// Calcular o dígito verificador
+CNH.checksum('624729276'); // -> '37'`,
   },
   {
     id: 'pis',
     tag: 'PIS',
     title: 'PIS / PASEP / NIS / NIT',
-    details: 'Um único algoritmo para os quatro tipos de cadastro.',
+    details: '',
     href: '/v2/pis-pasep',
-    code: `// Modo simples
-import { isPIS } from 'validation-br';
-isPIS('712.82677.38-0'); // -> true
+    code: `import { PIS } from 'validation-br/pis-pasep';
 
-// Modo Value Object
-import { PIS } from 'validation-br/pis-pasep';
+// Validar sem lançar exceção
+PIS.isValid('712.82677.38-0'); // -> true
+
+// Criar a instância (lança exceção se for inválido)
 const pis = new PIS('712.82677.38-0');
 pis.value;    // -> '71282677380'
 pis.mask();   // -> '712.82677.38-0'
 pis.redact(); // -> '***.***77.38-*'
 
-// Modo Standard Schema (v1)
-import { pisSchema } from 'validation-br/standard-schema';
-const schema = pisSchema({ output: 'value' });`,
+// Gerar um PIS para testes
+const newPis = PIS.generate();
+newPis.mask(); // ex.: '114.73429.40-9'
+
+// Calcular o dígito verificador
+PIS.checksum('7128267738'); // -> '0'`,
   },
   {
     id: 'titulo',
     tag: 'TituloEleitor',
     title: 'Título de Eleitor',
-    details: 'Validação do título eleitoral e seu dígito verificador.',
+    details: '',
     href: '/v2/tituloEleitor',
-    code: `// Modo simples
-import { isTituloEleitor } from 'validation-br';
-isTituloEleitor('5250.2888.1694'); // -> true
+    code: `import { TituloEleitor } from 'validation-br/tituloEleitor';
 
-// Modo Value Object
-import { TituloEleitor } from 'validation-br/tituloEleitor';
-const t = new TituloEleitor('5250.2888.1694');
-t.value;    // -> '525028881694'
-t.mask();   // -> '5250.2888.1694'
-t.redact(); // -> '****.****.1694'
+// Validar sem lançar exceção
+TituloEleitor.isValid('5250 2888 1694'); // -> true
 
-// Modo Standard Schema (v1)
-import { tituloEleitorSchema } from 'validation-br/standard-schema';
-const schema = tituloEleitorSchema({ output: 'value' });`,
+// Criar a instância (lança exceção se for inválido)
+const titulo = new TituloEleitor('5250 2888 1694');
+titulo.value;    // -> '525028881694'
+titulo.mask();   // -> '5250.2888.1694'
+titulo.redact(); // -> '****.****.1694'
+
+// Gerar um título para testes
+const newTituloEleitor = TituloEleitor.generate();
+newTituloEleitor.mask(); // ex.: '2720.7915.2445'
+
+// Calcular o dígito verificador
+TituloEleitor.checksum('5250288816'); // -> '94'`,
   },
   {
     id: 'nup17',
     tag: 'NUP17',
     title: 'NUP-17',
-    details: 'Protocolo Unificado do Governo Federal, usado por todos os órgãos do executivo.',
+    details: '',
     href: '/v2/nup17',
-    code: `// Modo simples
-import { isNUP17 } from 'validation-br';
-isNUP17('23037.001462/2021-65'); // -> true
+    code: `import { NUP17 } from 'validation-br/nup17';
 
-// Modo Value Object
-import { NUP17 } from 'validation-br/nup17';
+// Validar sem lançar exceção
+NUP17.isValid('23037.001462/2021-65'); // -> true
+
+// Criar a instância (lança exceção se for inválido)
 const nup = new NUP17('23037.001462/2021-65');
 nup.value;    // -> '23037001462202165'
 nup.mask();   // -> '23037.001462/2021-65'
 nup.redact(); // -> '23037.******/2021-**'
 
-// Modo Standard Schema (v1)
-import { nup17Schema } from 'validation-br/standard-schema';
-const schema = nup17Schema({ output: 'value' });`,
+// Gerar um NUP17 para testes
+const newNup17 = NUP17.generate();
+newNup17.mask(); // ex.: '27176.635495/2020-99'
+
+// Calcular o dígito verificador
+NUP17.checksum('230370014622021'); // -> '65'`,
   },
   {
     id: 'judicial',
     tag: 'JudicialProcess',
     title: 'Processo Judicial',
-    details: 'Padrão nacional adotado em 2010: cível, eleitoral, militar e mais.',
+    details: '',
     href: '/v2/judicial-process',
-    code: `// Modo simples
-import { isJudicialProcess } from 'validation-br';
-isJudicialProcess('0002080-25.2012.5.15.0049'); // -> true
+    code: `import { JudicialProcess } from 'validation-br/judicial-process';
 
-// Modo Value Object
-import { JudicialProcess } from 'validation-br/judicial-process';
-const p = new JudicialProcess('0002080-25.2012.5.15.0049');
-p.value;    // -> '00020802520125150049'
-p.mask();   // -> '0002080-25.2012.5.15.0049'
-p.redact(); // -> '*******-**.2012.5.15.0049'
-p.year;     // -> '2012'
+// Validar sem lançar exceção
+JudicialProcess.isValid('0002080-25.2012.5.15.0049'); // -> true
 
-// Modo Standard Schema (v1)
-import { judicialProcessSchema } from 'validation-br/standard-schema';
-const schema = judicialProcessSchema({ output: 'object' });`,
+// Criar a instância (lança exceção se for inválido)
+const processo = new JudicialProcess('0002080-25.2012.5.15.0049');
+processo.value;  // -> '00020802520125150049'
+processo.mask(); // -> '0002080-25.2012.5.15.0049'
+processo.year;   // -> '2012'
+processo.court;  // -> '5'
+
+// Gerar um processo para testes
+const newJudicialProcess = JudicialProcess.generate();
+newJudicialProcess.mask(); // ex.: '0914423-61.2020.2.92.5899'
+
+// Calcular o dígito verificador
+JudicialProcess.checksum('000208020125150049'); // -> '25'`,
   },
   {
     id: 'postal',
     tag: 'PostalTrackCode',
     title: 'Rastreio dos Correios',
-    details: 'Códigos de rastreamento de objetos postais registrados.',
+    details: '',
     href: '/v2/postal-track-code',
-    code: `// Modo simples
-import { isPostalTrackCode } from 'validation-br';
-isPostalTrackCode('JT718252423BR'); // -> true
+    code: `import { PostalTrackCode } from 'validation-br/postal-track-code';
 
-// Modo Value Object
-import { PostalTrackCode } from 'validation-br/postal-track-code';
-const p = new PostalTrackCode('JT718252423BR');
-p.value;    // -> 'JT718252423BR'
-p.mask();   // -> 'JT718252423BR'
-p.redact(); // -> 'JT******423BR'
+// Validar sem lançar exceção
+PostalTrackCode.isValid('JT718252423BR'); // -> true
 
-// Modo Standard Schema (v1)
-import { postalTrackCodeSchema } from 'validation-br/standard-schema';
-const schema = postalTrackCodeSchema({ output: 'value' });`,
+// Criar a instância (lança exceção se for inválido)
+const rastreio = new PostalTrackCode('JT718252423BR');
+rastreio.value;    // -> 'JT718252423BR'
+rastreio.redact(); // -> 'JT******423BR'
+
+// Gerar um código para testes
+const newPostalTrackCode = PostalTrackCode.generate();
+newPostalTrackCode.value; // ex.: 'EA327588725BR'
+
+// Calcular o dígito verificador
+PostalTrackCode.checksum('71825242'); // -> '3'`,
   },
   {
     id: 'renavam',
     tag: 'Renavam',
     title: 'RENAVAM',
-    details: 'Registro Nacional de Veículos Automotores.',
+    details: '',
     href: '/v2/renavam',
-    code: `// Modo simples
-import { isRenavam } from 'validation-br';
-isRenavam('9505984597-6'); // -> true
+    code: `import { Renavam } from 'validation-br/renavam';
 
-// Modo Value Object
-import { Renavam } from 'validation-br/renavam';
-const r = new Renavam('9505984597-6');
-r.value;    // -> '95059845976'
-r.mask();   // -> '9505984597-6'
-r.redact(); // -> '******4597-*'
+// Validar sem lançar exceção
+Renavam.isValid('9505984597-6'); // -> true
 
-// Modo Standard Schema (v1)
-import { renavamSchema } from 'validation-br/standard-schema';
-const schema = renavamSchema({ output: 'value' });`,
+// Criar a instância (lança exceção se for inválido)
+const renavam = new Renavam('9505984597-6');
+renavam.value;    // -> '95059845976'
+renavam.mask();   // -> '9505984597-6'
+renavam.redact(); // -> '******4597-*'
+
+// Gerar um RENAVAM para testes
+const newRenavam = Renavam.generate();
+newRenavam.mask(); // ex.: '5073562469-7'
+
+// Calcular o dígito verificador
+Renavam.checksum('9505984597'); // -> '6'`,
   },
   {
     id: 'phone',
     tag: 'Phone',
     title: 'Telefone',
-    details: 'Fixos e celulares, com ou sem DDD.',
+    details: '',
     href: '/v2/phone',
-    code: `// Modo simples
-import { isPhone } from 'validation-br';
-isPhone('(11) 91234-5678'); // -> true
+    code: `import { Phone } from 'validation-br/phone';
 
-// Modo Value Object
-import { Phone } from 'validation-br/phone';
-const p = new Phone('(11) 91234-5678');
-p.value;    // -> '+5511912345678'
-p.mask();   // -> '11 912345678'
-p.redact(); // -> '+55 11 9****-**78'
+// Validar sem lançar exceção
+Phone.isValid('(11) 91234-5678'); // -> true
 
-// Modo Standard Schema (v1)
-import { phoneSchema } from 'validation-br/standard-schema';
-const schema = phoneSchema({ output: 'value' });`,
+// Criar a instância (lança exceção se for inválido)
+const telefone = new Phone('(11) 91234-5678');
+telefone.value;    // -> '+5511912345678'
+telefone.mask();   // -> '11 912345678'
+telefone.redact(); // -> '+55 11 9****-**78'
+
+// Gerar um celular para testes
+const newPhone = Phone.generate({ ddd: '11', isMobile: true });
+newPhone.mask(); // ex.: '11 975421274'`,
   },
   {
     id: 'cep',
     tag: 'CEP',
     title: 'CEP',
-    details: 'Código postal — sabe a qual UF cada faixa de CEP pertence.',
+    details: '',
     href: '/v2/cep',
-    code: `// Modo simples
-import { isCEP } from 'validation-br';
-isCEP('01310-100'); // -> true
+    code: `import { CEP } from 'validation-br/cep';
+import { UF } from 'validation-br/uf';
 
-// Modo Value Object
-import { CEP } from 'validation-br/cep';
+// Validar sem lançar exceção
+CEP.isValid('01310-100'); // -> true
+
+// Criar a instância (lança exceção se for inválido)
 const cep = new CEP('01310-100');
-cep.value;    // -> '01310100'
-cep.mask();   // -> '01310-100'
-cep.redact(); // -> '01***-***'
+cep.value;  // -> '01310100'
+cep.mask(); // -> '01310-100'
 
-// Modo Standard Schema (v1)
-import { cepSchema } from 'validation-br/standard-schema';
-const schema = cepSchema({ output: 'value' });`,
+// Gerar um CEP de SP para testes
+const newCep = CEP.generate({ uf: UF.SP });
+newCep.mask(); // ex.: '05393-595'`,
   },
   {
     id: 'uf',
     tag: 'UF',
     title: 'UF',
-    details: 'Sigla de estado (SP, RJ, MG...) usada em endereços e documentos.',
+    details: '',
     href: '/v2/uf',
-    code: `// Modo simples
-import { isUF } from 'validation-br';
-isUF('SP'); // -> true
+    code: `import { UF } from 'validation-br/uf';
 
-// Modo Value Object
-import { UF } from 'validation-br/uf';
+// Validar sem lançar exceção
+UF.isValid('SP'); // -> true
+
+// Criar a instância (lança exceção se for inválido)
 const uf = new UF('SP');
-uf.value;    // -> 'SP'
-uf.name;     // -> 'São Paulo'
-uf.redact(); // -> '**'
+uf.value; // -> 'SP'
+uf.name;  // -> 'São Paulo'
 
-// Modo Standard Schema (v1)
-import { ufSchema } from 'validation-br/standard-schema';
-const schema = ufSchema({ output: 'value' });`,
+// Gerar uma UF para testes
+const newUf = UF.generate();
+newUf.short; // ex.: 'CE'
+newUf.name;  // ex.: 'Ceará'`,
   },
   {
     id: 'pixkey',
     tag: 'PixKey',
     title: 'Chave Pix',
-    details: 'Reconhece automaticamente CPF, CNPJ, e-mail, telefone ou chave aleatória (EVP).',
+    details: '',
     href: '/v2/pix-key',
-    code: `// Modo simples
-import { isPixKey } from 'validation-br';
-isPixKey('user@example.com'); // -> true
+    code: `import { PixKey } from 'validation-br/pix-key';
 
-// Modo Value Object
-import { PixKey } from 'validation-br/pix-key';
-const pk = new PixKey('user@example.com');
-pk.value;    // -> 'user@example.com'
-pk.type;     // -> 'email'
-pk.redact(); // -> 'us***r@example.com'
+// Validar sem lançar exceção
+PixKey.isValid('fulano@exemplo.com'); // -> true
 
-// Modo Standard Schema (v1)
-import { pixKeySchema } from 'validation-br/standard-schema';
-const schema = pixKeySchema({ output: 'object' });`,
-  },
-  {
-    id: 'pixcopypaste',
-    tag: 'PixCopyPaste',
-    title: 'Pix Copia e Cola',
-    details: 'Validação estrutural e de checksum CRC-16 do payload EMV (BR Code).',
-    href: '/v2/pix-copy-paste',
-    code: `// Modo simples
-import { isPixCopyPaste } from 'validation-br';
-isPixCopyPaste(brCode); // -> true
+// Criar a instância (lança exceção se for inválido)
+const chave = new PixKey('fulano@exemplo.com');
+chave.value;    // -> 'fulano@exemplo.com'
+chave.type;     // -> 'email'
+chave.redact(); // -> 'fu***o@exemplo.com'
 
-// Modo Value Object
-import { PixCopyPaste } from 'validation-br/pix-copy-paste';
-const pix = new PixCopyPaste(brCode);
-pix.value;    // -> '000201010212...6304FF60'
-pix.redact(); // -> '000201010212...***...6304FF60'
-
-// Modo Standard Schema (v1)
-import { pixCopyPasteSchema } from 'validation-br/standard-schema';
-const schema = pixCopyPasteSchema({ output: 'object' });`,
+// Gerar uma chave aleatória para testes
+const newPixKey = PixKey.generate({ type: 'evp' });
+newPixKey.value; // ex.: '07488358-2672-4407-80f0-938176995668'`,
   },
   {
     id: 'boleto',
     tag: 'Boleto',
     title: 'Boleto',
-    details: 'Linha digitável (47 dígitos) e código de barras (44 dígitos), com conversão entre os dois.',
+    details: '',
     href: '/v2/boleto',
-    code: `// Modo simples
-import { isBoleto } from 'validation-br';
-isBoleto('34198.53241 94297.019419 40804.574073 7 16770000123456'); // -> true
+    code: `import { Boleto } from 'validation-br/boleto';
 
-// Modo Value Object
-import { Boleto } from 'validation-br/boleto';
-const b = new Boleto('34198.53241 94297.019419 40804.574073 7 16770000123456');
-b.bank;     // -> '341'
-b.amount;   // -> 1234.56
-b.redact(); // -> '34198.***** *****.****** *****.****** * **********3456'
+// Validar sem lançar exceção
+Boleto.isValid('34198.53241 94297.019419 40804.574073 7 16770000123456'); // -> true
 
-// Modo Standard Schema (v1)
-import { boletoSchema } from 'validation-br/standard-schema';
-const schema = boletoSchema({ output: 'object' });`,
+// Criar a instância (lança exceção se for inválido)
+const boleto = new Boleto('34198.53241 94297.019419 40804.574073 7 16770000123456');
+boleto.toBarcode(); // -> '34197167700001234568532494297019414080457407'
+boleto.bank;        // -> '341'
+boleto.amount;      // -> 1234.56
+
+// Gerar um boleto para testes
+const newBoleto = Boleto.generate({ bank: '341', amount: 150 });
+newBoleto.mask(); // ex.: '34194.61524 68998.390782 13362.871124 4 36840000015000'`,
   },
   {
     id: 'caepf',
     tag: 'CAEPF',
     title: 'CAEPF',
-    details: 'Cadastro de atividade econômica de pessoa física sem CNPJ (produtor rural etc.).',
+    details: '',
     href: '/v2/caepf',
-    code: `// Modo simples
-import { isCAEPF } from 'validation-br';
-isCAEPF('411.422.600/001-01'); // -> true
+    code: `import { CAEPF } from 'validation-br/caepf';
 
-// Modo Value Object
-import { CAEPF } from 'validation-br/caepf';
+// Validar sem lançar exceção
+CAEPF.isValid('411.422.600/001-01'); // -> true
+
+// Criar a instância (lança exceção se for inválido)
 const caepf = new CAEPF('411.422.600/001-01');
 caepf.value;    // -> '41142260000101'
 caepf.mask();   // -> '411.422.600/001-01'
 caepf.redact(); // -> '***.422.600/***-**'
 
-// Modo Standard Schema (v1)
-import { caepfSchema } from 'validation-br/standard-schema';
-const schema = caepfSchema({ output: 'value' });`,
+// Gerar um CAEPF para testes
+const newCaepf = CAEPF.generate();
+newCaepf.mask(); // ex.: '375.246.556/661-30'
+
+// Calcular o dígito verificador
+CAEPF.checksum('411422600001'); // -> '01'`,
   },
   {
     id: 'carplate',
     tag: 'CarPlate',
-    title: 'Placa de veículo',
-    details: 'Formato antigo (AAA-0000) e padrão Mercosul (AAA0A00).',
+    title: 'Placa de carro',
+    details: '',
     href: '/v2/carplate',
-    code: `// Modo simples
-import { isCarPlate } from 'validation-br';
-isCarPlate('ABC-1D23'); // -> true
+    code: `import { CarPlate } from 'validation-br/carplate';
 
-// Modo Value Object
-import { CarPlate } from 'validation-br/carplate';
-const plate = new CarPlate('ABC-1D23');
-plate.value;    // -> 'ABC1D23'
-plate.mask();   // -> 'ABC-1D23'
-plate.redact(); // -> 'ABC-**23'
+// Validar sem lançar exceção
+CarPlate.isValid('ABC-1D23'); // -> true
 
-// Modo Standard Schema (v1)
-import { carPlateSchema } from 'validation-br/standard-schema';
-const schema = carPlateSchema({ output: 'value' });`,
+// Criar a instância (lança exceção se for inválido)
+const placa = new CarPlate('ABC-1D23');
+placa.value;    // -> 'ABC1D23'
+placa.mask();   // -> 'ABC-1D23'
+placa.redact(); // -> 'ABC-**23'
+
+// Gerar uma placa Mercosul para testes
+const newCarPlate = CarPlate.generate();
+newCarPlate.mask(); // ex.: 'HAQ-6R61'`,
   },
   {
-    id: 'cbisinter',
-    tag: 'CBISinter',
-    title: 'CBI / SINTER',
-    details: 'Código Imobiliário Brasileiro — identificador único nacional de um imóvel.',
-    href: '/v2/cbi_sinter',
-    code: `// Modo simples
-import { isCBISinter } from 'validation-br';
-isCBISinter('41DNR433'); // -> true
+    id: 'cib',
+    tag: 'CIB',
+    title: 'CIB',
+    details: '',
+    href: '/v2/cib',
+    code: `import { CIB } from 'validation-br/cib';
 
-// Modo Value Object
-import { CBISinter } from 'validation-br/cbi_sinter';
-const cib = new CBISinter('41DNR433');
-cib.value;    // -> '41DNR433'
-cib.mask();   // -> '41DNR43-3'
-cib.redact(); // -> '41***43-*'
+// Validar sem lançar exceção
+CIB.isValid('A3N8Z4F-Y'); // -> true
 
-// Modo Standard Schema (v1)
-import { cbiSinterSchema } from 'validation-br/standard-schema';
-const schema = cbiSinterSchema({ output: 'value' });`,
+// Criar a instância (lança exceção se for inválido)
+const cib = new CIB('A3N8Z4F-Y');
+cib.value;    // -> 'A3N8Z4FY'
+cib.mask();   // -> 'A3N8Z4F-Y'
+cib.redact(); // -> 'A3***4F-*'
+
+// Gerar um CIB para testes
+const newCib = CIB.generate();
+newCib.mask(); // ex.: '4189458-8'
+
+// Calcular o dígito verificador
+CIB.checksum('A3N8Z4F'); // -> 'Y'`,
   },
   {
     id: 'certidao',
     tag: 'Certidao',
     title: 'Certidão',
-    details: 'Matrícula de certidão de cartório (nascimento, casamento, óbito) no padrão CNJ.',
+    details: '',
     href: '/v2/certidao',
-    code: `// Modo simples
-import { isCertidao } from 'validation-br';
-isCertidao('104539015520131000120210000123-21'); // -> true
+    code: `import { Certidao } from 'validation-br/certidao';
 
-// Modo Value Object
-import { Certidao } from 'validation-br/certidao';
-const c = new Certidao('104539015520131000120210000123-21');
-c.value;    // -> '10453901552013100012021000012321'
-c.mask();   // -> '104539 01 55 2013 1 00012 021 0000123 21'
-c.redact(); // -> '****** ** ** 2013 * ***** *** ******* **'
+// Validar sem lançar exceção
+Certidao.isValid('104539015520131000120210000123-21'); // -> true
 
-// Modo Standard Schema (v1)
-import { certidaoSchema } from 'validation-br/standard-schema';
-const schema = certidaoSchema({ output: 'value' });`,
+// Criar a instância (lança exceção se for inválido)
+const certidao = new Certidao('104539015520131000120210000123-21');
+certidao.mask();   // -> '104539 01 55 2013 1 00012 021 0000123 21'
+certidao.redact(); // -> '****** ** ** 2013 * ***** *** ******* **'
+
+// Gerar uma certidão para testes
+const newCertidao = Certidao.generate();
+newCertidao.mask(); // ex.: '401709 01 55 2026 1 31096 037 6595765 60'
+
+// Calcular o dígito verificador
+Certidao.checksum('104539015520131000120210000123'); // -> '21'`,
   },
   {
     id: 'email',
     tag: 'Email',
     title: 'E-mail',
-    details: 'Validação de formato de e-mail — também usada internamente pelo PixKey.',
+    details: '',
     href: '/v2/email',
-    code: `// Modo simples
-import { isEmail } from 'validation-br';
-isEmail('user@example.com'); // -> true
+    code: `import { Email } from 'validation-br/email';
 
-// Modo Value Object
-import { Email } from 'validation-br/email';
-const email = new Email('user@example.com');
-email.value;    // -> 'user@example.com'
-email.redact(); // -> 'us***r@example.com'
+// Validar sem lançar exceção
+Email.isValid('fulano@exemplo.com'); // -> true
 
-// Modo Standard Schema (v1)
-import { emailSchema } from 'validation-br/standard-schema';
-const schema = emailSchema({ output: 'value' });`,
+// Criar a instância (lança exceção se for inválido)
+const email = new Email('fulano@exemplo.com');
+email.value;    // -> 'fulano@exemplo.com'
+email.redact(); // -> 'fu***o@exemplo.com'
+
+// Gerar um e-mail para testes
+const newEmail = Email.generate();
+newEmail.value; // ex.: 'ewtsvgsxta@gmail.com'`,
   },
   {
     id: 'uuid',
     tag: 'UUID',
     title: 'UUID',
-    details: 'Identificadores UUID v4 — também usados pelo PixKey nas chaves aleatórias (EVP).',
+    details: '',
     href: '/v2/uuid',
-    code: `// Modo simples
-import { isUUID } from 'validation-br';
-isUUID('550e8400-e29b-41d4-a716-446655440000'); // -> true
+    code: `import { UUID } from 'validation-br/uuid';
 
-// Modo Value Object
-import { UUID } from 'validation-br/uuid';
+// Validar sem lançar exceção
+UUID.isValid('550e8400-e29b-41d4-a716-446655440000'); // -> true
+
+// Criar a instância (lança exceção se for inválido)
 const uuid = new UUID('550e8400-e29b-41d4-a716-446655440000');
 uuid.value;    // -> '550e8400e29b41d4a716446655440000'
-uuid.mask();   // -> '550e8400-e29b-41d4-a716-446655440000'
 uuid.redact(); // -> '550e8400-****-****-****-********0000'
 
-// Modo Standard Schema (v1)
-import { uuidSchema } from 'validation-br/standard-schema';
-const schema = uuidSchema({ output: 'value' });`,
+// Gerar um UUID v4 para testes
+const newUuid = UUID.generate();
+newUuid.mask(); // ex.: '26584748-5962-4712-9c3b-464798324882'`,
   },
 ]
 </script>

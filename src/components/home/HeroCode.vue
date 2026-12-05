@@ -1,6 +1,6 @@
 <template>
   <div class="hc-wrap">
-    <CodeWindow :code="code" title="exemplo.ts — 3 modos de uso" />
+    <CodeWindow :code="code" title="exemplo.ts" />
   </div>
 </template>
 
