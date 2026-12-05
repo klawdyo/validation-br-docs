@@ -22,6 +22,18 @@ Este documento define o padrão obrigatório para toda nova postagem publicada n
   - Superfícies claras (quando houver diagramas): `#F4F7FB`, `#EFF6FF`, bordas `#E2E8F0` e texto `#111827`.
 - **Variação entre posts:** a paleta acima é a do site e das interfaces. Nas capas, cada post pode ter cor, estilo de fundo e posição do texto próprios (à esquerda, à direita ou em cartão), para não ficarem todas iguais. O que se mantém é a estrutura (chamada curta, título em duas linhas com a segunda em destaque, subtítulo e chips de código), a tipografia e a área segura.
 - **Tipografia na capa:** `Public Sans` (títulos em peso 700–800) e `JetBrains Mono` (trechos de código, badges e versões).
+- **Todo post tem capa.** Não publicar post sem a imagem no topo.
+
+### Gerando a capa nesta máquina (ComfyUI em `F:/AI`)
+
+Quando o trabalho estiver na máquina do autor, a arte de fundo das capas deve ser gerada no ComfyUI local, e não desenhada à mão nem buscada em banco de imagens.
+
+- **Iniciar o ComfyUI:** `python F:/AI/comfy.py --offline` (em segundo plano). A API responde em `http://127.0.0.1:8188`.
+- **Scripts:** ficam em `.temp/capas/` (pasta não versionada):
+  - `gerar_fundos.py`: em `PROMPTS`, cada slug tem 2 conceitos; o script gera 2 sementes de cada (4 fundos) em `fundos/<slug>/` e pula o que já existe. Modelo `Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors`, 1536 × 640, 28 passos, CFG 5,5, `dpmpp_2m_sde` + `karras`. O assunto fica à direita, com espaço vazio à esquerda, e o prompt negativo proíbe texto, pessoas e roxo.
+  - `montar.py`: em `TEXTS` vão a chamada, o título em duas linhas (a linha com `*` ganha a cor de destaque), o subtítulo e os chips; em `THEMES`, o layout (`left`, `right` ou `panel`) e as cores; em `ESCOLHAS`, o fundo escolhido. `python montar.py --contatos` gera folhas de contato em `contatos/` para comparar os 4 fundos; `python montar.py` grava as capas finais em `src/public/blog/`.
+- **Fluxo:** acrescentar o slug em `PROMPTS`, `TEXTS` e `THEMES` → gerar os fundos → olhar a folha de contato → registrar a escolha em `ESCOLHAS` → montar → conferir a imagem final e o `git status` (só as capas esperadas devem mudar).
+- Se `.temp/capas/` não existir, recriar os scripts com os parâmetros acima. As fontes (`PublicSans.ttf` e `JetBrainsMono.ttf`, variáveis) ficam em `.temp/capas/fontes/`.
 
 ## 3. Frontmatter obrigatório
 
@@ -58,6 +70,8 @@ editLink: false
 1. **Abertura:** `<h1>` igual ou equivalente ao `title`, seguido da imagem de capa (`![Descrição acessível](/blog/<slug>-cover.png)`) e 1 parágrafo introdutório que diga logo de início qual problema o artigo resolve.
 2. **Exemplos de código reais:**
    - Sempre em TypeScript/JavaScript executável, coerente com a versão da `validation-br` disponível na data do post.
+   - **Sem métodos encadeados:** guardar o resultado numa variável e chamar o método depois (`const cpf = CPF.generate()` e, na linha seguinte, `cpf.mask()`), em vez de `CPF.generate().mask()`.
+   - **`generate()`, nunca `fake()`:** o `fake()` está depreciado desde a 2.10.
    - **Regra do Standard Schema:** nunca expor `['~standard'].validate(...)` diretamente em exemplos; sempre mostrar o uso real com ferramentas compatíveis (TanStack Form, tRPC, Hono, VeeValidate, etc.).
 3. **SEO natural:** incluir termos que desenvolvedores realmente buscam (ex.: validação de CPF/CNPJ em TypeScript, CNPJ alfanumérico 2026, LGPD, Standard Schema v1, zero dependências) sem repetição artificial.
 4. **Fechamento:** links diretos para a documentação relacionada (`/v2/...`), npm e repositório GitHub.
