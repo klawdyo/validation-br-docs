@@ -14,7 +14,7 @@ const versions = structuredClone(Versions);
 const route = useRoute()
 const version = computed(() => {
     if (route.path.match(/^\/v1(\/|$)/)) return 'v1.6.4';
-    if (route.path !== '/' && route.path !== '/index.html') return 'v2.2.0';
+    if (route.path !== '/' && route.path !== '/index.html') return 'v2.6.0';
 });
 
 </script>
