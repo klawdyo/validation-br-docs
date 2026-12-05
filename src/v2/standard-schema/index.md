@@ -143,12 +143,12 @@ const asObject = cpfSchema({ output: 'object' })
 
 ### 2. Mensagem de erro (`message`)
 
-Por padrão, quando a validação falha, o schema retorna a mensagem original da exceção `ValidationBRError` lançada pelo documento (ex.: `'Valor não preenchido'`, `'Dígito verificador inválido'`, `'Formato inválido'`, `'Número de caracteres muito curto'`, etc.).
+Por padrão, quando a validação falha, o schema retorna a mensagem original da exceção `ValidationBRError` lançada pelo documento (ex.: `'Formato inválido'`, `'Dígito verificador inválido'` ou `'Sequência de números repetidos não permitida'`).
 
 Você pode sobrescrever a mensagem passando uma `string` fixa ou uma função que recebe o `ValidationBRError`:
 
 ```ts
-import { EmptyValueException } from 'validation-br/_exceptions/ValidationBRError'
+import { InvalidChecksumException } from 'validation-br/_exceptions/ValidationBRError'
 import { cpfSchema } from 'validation-br/standard-schema'
 
 // Mensagem fixa
@@ -157,8 +157,8 @@ const fixedMessage = cpfSchema({ message: 'Informe um CPF válido' })
 // Mensagem dinâmica por tipo de erro
 const dynamicMessage = cpfSchema({
   message: (error) =>
-    error instanceof EmptyValueException
-      ? 'O CPF é obrigatório'
+    error instanceof InvalidChecksumException
+      ? 'Confira os dígitos do CPF'
       : `CPF inválido (${error.message})`,
 })
 ```
@@ -225,7 +225,7 @@ Lista completa para referência rápida: `boletoSchema`, `caepfSchema`, `carPlat
 | `boletoSchema` | [Boleto](/v2/boleto) (linha digitável e código de barras) |
 | `caepfSchema` | [CAEPF](/v2/caepf) |
 | `carPlateSchema` | [CarPlate](/v2/carplate) (placa antiga e Mercosul) |
-| `cbiSinterSchema` | [CBISinter](/v2/cbi_sinter) (CIB/SINTER) |
+| `cbiSinterSchema` | [CBISinter](/v2/cib) (CIB/SINTER) |
 | `cepSchema` | [CEP](/v2/cep) |
 | `certidaoSchema` | [Certidao](/v2/certidao) (matrícula CNJ) |
 | `cnhSchema` | [CNH](/v2/cnh) |

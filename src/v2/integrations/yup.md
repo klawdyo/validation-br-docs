@@ -43,4 +43,4 @@ const schema = yup.object().shape({
 > Bibliotecas de validação de terceiros só precisam de um predicado booleano — por
 > isso o exemplo usa `isCPF` em vez de `new CPF()`. A API de classes é útil quando
 > você quer o valor normalizado ou uma exceção detalhada, mas para plugar em outra
-> lib de validação `isX` já é a integração completa, e funciona igual na 1.x e na 2.0.
+> lib de validação `isCPF` já é a integração completa, e funciona igual na 1.x e na 2.0.

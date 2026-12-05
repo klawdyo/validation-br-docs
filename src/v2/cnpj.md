@@ -1,12 +1,12 @@
 ---
 outline: deep
-title: CNPJ — validação numérica e alfanumérica
-description: Valide, formate e gere CNPJ em JavaScript ou TypeScript, incluindo o novo CNPJ alfanumérico, com suporte completo a Node.js e ao navegador.
+title: Gerador de CNPJ e validador de CNPJ alfanumérico
+description: Gere CNPJ válido para testes, inclusive o novo CNPJ alfanumérico, e valide CNPJ em JavaScript ou TypeScript, com máscara e cálculo do dígito verificador.
 ---
 
 # CNPJ
 
-Valide CNPJ e gere números de teste com JavaScript e TypeScript.
+Gerador de CNPJ (numérico e alfanumérico) para testes e validação de CNPJ.
 
 Use o validador de CNPJ para conferir o dígito verificador (numérico e alfanumérico), o gerador de CNPJ automático para criar números fake em testes e seeds, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. O CNPJ identifica uma empresa (ou outra entidade jurídica) perante a Receita Federal — é o CPF das pessoas jurídicas, exigido pra abrir conta bancária, emitir nota fiscal e formalizar qualquer contrato empresarial. Por ser um dos documentos mais validados em sistemas de cadastro empresarial, contar com uma biblioteca testada e com tipagem completa ajuda a evitar implementações caseiras do cálculo do dígito verificador.
 
@@ -19,19 +19,30 @@ Use o validador de CNPJ para conferir o dígito verificador (numérico e alfanum
 </Callout>
 
 <DocPlayground
+  generate-tab-label="Gerador de CNPJ"
+  validate-tab-label="Validador de CNPJ"
+  generate-label="Gerar outro CNPJ"
+  generate-description="CNPJ gerado para testes de desenvolvimento, com formato e dígito verificador válidos."
+  validate-description="Digite um CNPJ para conferir se ele é válido."
+  secondary-option-label="CNPJ alfanumérico"
+  secondary-option-description="Gera no novo formato da Receita Federal, com letras e números."
   placeholder="Digite um CNPJ para validar"
   valid-label="CNPJ válido"
   invalid-label="CNPJ inválido"
-  generate-label="Gerar CNPJ de exemplo"
-  secondary-option-label="Alfanumérico"
   :validate="handleValidate"
   :generate="handleGenerate"
 />
 
-## Exemplos (API)
+## Como validar e gerar CNPJ em JavaScript
 
 ```js
+import { isCNPJ } from 'validation-br';
 import { CNPJ } from 'validation-br/cnpj';
+
+// Validar sem lançar exceção (isCNPJ() é o mesmo que CNPJ.isValid())
+isCNPJ('55.585.709/0001-98');       // -> true
+isCNPJ(' 55.585.709/0001-98');      // -> false (espaço na ponta)
+CNPJ.isValid('55.585.709/0001-98'); // -> true
 
 // Criar e validar (lança se inválido)
 const cnpj = new CNPJ('55.585.709/0001-98');
@@ -41,15 +52,18 @@ cnpj.mask();      // -> '55.585.709/0001-98'
 cnpj.redact();    // -> '**.***.709/0001-**'
 
 // Gerar um CNPJ de exemplo válido (numérico ou alfanumérico)
-const exemplo = CNPJ.fake();
-exemplo.toString();
-CNPJ.fake({ alphanumeric: true }).mask(); // -> 'WX.BC2.1FX/0001-00'
+const newCnpj = CNPJ.generate(); // instância com um CNPJ aleatório válido
+newCnpj.value;  // ex.: '73043412000182'
+newCnpj.mask(); // ex.: '73.043.412/0001-82'
+
+const newCnpjAlfa = CNPJ.generate({ alphanumeric: true }); // CNPJ alfanumérico
+newCnpjAlfa.mask(); // ex.: 'EH.UE9.1HR/0001-82'
 
 // Calcular checksum a partir dos 12 primeiros caracteres
 CNPJ.checksum('555857090001'); // -> '98'
 ```
 
-## Como o cálculo é feito
+## Como o dígito verificador do CNPJ é calculado
 
 O CNPJ tem 14 caracteres: os 12 primeiros identificam a empresa e a
 filial, e os 2 últimos são dígitos verificadores calculados a partir
@@ -110,17 +124,12 @@ import { CNPJ } from 'validation-br-v2/cnpj'
 const calcTab = ref<'numeric' | 'alphanumeric'>('numeric')
 
 function handleValidate(value: string) {
-  try {
-    new CNPJ(value)
-    return true
-  } catch {
-    return false
-  }
+  return CNPJ.isValid(value)
 }
 
 function handleGenerate(withMask: boolean, alphanumeric: boolean) {
-  const fake = CNPJ.fake({ alphanumeric })
-  return withMask ? fake.mask() : fake.toString()
+  const gerado = CNPJ.generate({ alphanumeric })
+  return withMask ? gerado.mask() : gerado.toString()
 }
 </script>
 

@@ -42,7 +42,7 @@ cpf.redact()   // -> '***.012.389-**'
 
 // 5. Helpers estáticos da classe
 CPF.checksum('280012389') // -> '38'
-CPF.fake()                // -> instância válida de CPF
+CPF.generate()                // -> instância válida de CPF
 
 // 6. Documentos compostos expõem propriedades de domínio
 const boleto = new Boleto('34198.53241 94297.019419 40804.574073 7 16770000123456')
@@ -62,7 +62,7 @@ import { cpfSchema } from 'validation-br/standard-schema'
 const schema = cpfSchema({ output: 'object' })
 ```
 
-E se em algum ponto você precisar apenas de um booleano simples (`true`/`false`) sem exceções, as funções `isX` (como `isCPF`, `isCNPJ`, `isBoleto`) continuam disponíveis no entrypoint principal `validation-br`.
+E se em algum ponto você precisar apenas de um booleano simples (`true`/`false`) sem exceções, as funções `isCPF`, `isCNPJ`, `isBoleto` e as demais continuam disponíveis no entrypoint principal `validation-br`.
 
 ## Quer criar seu próprio Value Object?
 

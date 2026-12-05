@@ -8,7 +8,7 @@ description: Veja como registrar formatos customizados no AJV com ajv.addFormat(
 
 Valide CPF, CNPJ e documentos brasileiros em JSON Schemas de alta performance com AJV.
 
-O [AJV](https://ajv.js.org/) é o validador de JSON Schema mais rápido e popular do ecossistema Node.js. Basta registrar `isCPF` (ou qualquer outra função `isX` da `validation-br`) via `ajv.addFormat()` para reutilizar o formato customizado em todos os seus schemas compilados.
+O [AJV](https://ajv.js.org/) é o validador de JSON Schema mais rápido e popular do ecossistema Node.js. Basta registrar `isCPF` (ou `isCNPJ`, `isCEP` e as outras funções da `validation-br`) via `ajv.addFormat()` para reutilizar o formato customizado em todos os seus schemas compilados.
 
 ## Exemplo completo com AJV
 

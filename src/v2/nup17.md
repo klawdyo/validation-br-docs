@@ -1,28 +1,38 @@
 ---
 outline: deep
-title: NUP17 — protocolo do Governo Federal
-description: Valide o Número Único de Protocolo (NUP17) em JavaScript, confira o dígito verificador e gere exemplos válidos para testar sistemas do governo.
+title: Gerador de NUP17 e validador de protocolo federal
+description: Gere NUP17 (Número Único de Protocolo do Governo Federal) válido para testes e valide protocolos em JavaScript ou TypeScript, com cálculo do dígito verificador.
 ---
 
 # NUP17
 
-Valide NUP17 e gere protocolos de teste com JavaScript e TypeScript.
+Gerador de NUP17 para testes e validação de NUP17.
 
 Use o validador de NUP17 para conferir o formato e o dígito verificador do Número Único de Protocolo, e gere exemplos válidos para testar integrações com sistemas do governo em JavaScript, TypeScript e Node.js com a validation-br. NUP17 identifica um processo ou protocolo dentro dos órgãos do Governo Federal — permite acompanhar o mesmo processo em qualquer sistema do Executivo, não só no órgão de origem. O formato substituiu numerações internas que cada órgão usava separadamente, padronizando o protocolo em toda a administração pública federal.
 
 <DocPlayground
+  generate-tab-label="Gerador de NUP17"
+  validate-tab-label="Validador de NUP17"
+  generate-label="Gerar outro NUP17"
+  generate-description="NUP17 gerado para testes de desenvolvimento, com formato e dígito verificador válidos."
+  validate-description="Digite um NUP17 para conferir se ele é válido."
   placeholder="Digite um NUP17 para validar"
   valid-label="NUP17 válido"
   invalid-label="NUP17 inválido"
-  generate-label="Gerar NUP17 de exemplo"
   :validate="handleValidate"
   :generate="handleGenerate"
 />
 
-## Exemplos (API)
+## Como validar e gerar NUP17 em JavaScript
 
 ```js
+import { isNUP17 } from 'validation-br';
 import { NUP17 } from 'validation-br/nup17';
+
+// Validar sem lançar exceção (isNUP17() é o mesmo que NUP17.isValid())
+isNUP17('23037.001462/2021-65');       // -> true
+isNUP17(' 23037.001462/2021-65');      // -> false (espaço na ponta)
+NUP17.isValid('23037.001462/2021-65'); // -> true
 
 // Criar e validar (lança se inválido)
 const nup = new NUP17('23037.001462/2021-65');
@@ -31,14 +41,15 @@ nup.toString(); // -> '23037001462202165'
 nup.mask();     // -> '23037.001462/2021-65'
 
 // Gerar um NUP17 de exemplo válido
-const exemplo = NUP17.fake();
-exemplo.toString();
+const newNup17 = NUP17.generate(); // instância com um NUP17 aleatório válido
+newNup17.value;  // ex.: '45917435265202092'
+newNup17.mask(); // ex.: '45917.435265/2020-92'
 
 // Calcular checksum a partir dos 15 primeiros dígitos
 NUP17.checksum('230370014622021'); // -> '65'
 ```
 
-## Como o cálculo é feito
+## Como o dígito verificador do NUP17 é calculado
 
 O NUP17 tem 17 dígitos: 15 dígitos sequenciais + 2 dígitos
 verificadores. O DV1 usa os 15 primeiros dígitos com pesos
@@ -52,16 +63,11 @@ verificador é `11 - resto` da divisão por 11 (se der 10, o DV é 0).
 import { NUP17 } from 'validation-br-v2/nup17'
 
 function handleValidate(value: string) {
-  try {
-    new NUP17(value)
-    return true
-  } catch {
-    return false
-  }
+  return NUP17.isValid(value)
 }
 
 function handleGenerate(withMask: boolean) {
-  const fake = NUP17.fake()
-  return withMask ? fake.mask() : fake.toString()
+  const gerado = NUP17.generate()
+  return withMask ? gerado.mask() : gerado.toString()
 }
 </script>

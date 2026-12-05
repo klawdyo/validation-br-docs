@@ -1,32 +1,34 @@
 ---
 outline: deep
-title: Telefone — validação de número brasileiro
-description: Valide telefones fixos e celulares brasileiros em JavaScript ou TypeScript, com ou sem DDI, isoladamente ou como apoio ao reconhecimento de chave Pix.
+title: Validador de telefone e gerador de celular para testes
+description: Valide telefone fixo e celular brasileiro e gere telefone para testes em JavaScript ou TypeScript, com ou sem DDI, e use junto com a chave Pix.
 ---
 
 # Telefone
 
-Valide telefone brasileiro com JavaScript e TypeScript.
+Validação de telefone e gerador de telefone para testes.
 
 Use o validador de telefone para conferir números fixos e celulares, com ou sem DDI, isoladamente ou como apoio ao reconhecimento de chave Pix, com implementação completa em JavaScript, TypeScript e Node.js na validation-br. É uma validação básica de números de telefone brasileiros — usada internamente pro `PixKey` reconhecer chaves do tipo telefone. Números de telefone aparecem em cadastros, autenticação por SMS e formulários de contato, então esse validador também pode ser usado isoladamente, fora do contexto do Pix.
 
-## Exemplos (API)
+## Como validar e gerar telefone em JavaScript
 
 ```js
 import { isPhone } from 'validation-br';
 import { Phone } from 'validation-br/phone';
 
-// Modo rápido
-isPhone('(11) 91234-5678'); // -> true
+// Validar sem lançar exceção (isPhone() é o mesmo que Phone.isValid())
+isPhone('(11) 91234-5678');       // -> true
+isPhone(' (11) 91234-5678');      // -> false (espaço na ponta)
+Phone.isValid('(11) 91234-5678'); // -> true
 
-const p = new Phone('(11) 91234-5678')
-console.log('p.value', p.value)           // -> '+5511912345678'
-console.log('p.toString()', p.toString()) // -> '+5511912345678'
-console.log('p.mask()', p.mask())         // -> '11 912345678'
-console.log('p.redact()', p.redact())     // -> '+55 11 9****-**78'
+const p = new Phone('(11) 91234-5678');
+p.value;    // -> '+5511912345678'
+p.mask();   // -> '11 912345678'
+p.redact(); // -> '+55 11 9****-**78'
 
-const fake = Phone.fake()
-console.log('Phone.fake()', fake.toString())
+const newPhone = Phone.generate(); // instância com um telefone aleatório válido
+newPhone.value;  // ex.: '+556932943003'
+newPhone.mask(); // ex.: '69 32943003'
 ```
 
 ## Formato aceito
@@ -39,13 +41,15 @@ console.log('Phone.fake()', fake.toString())
 O DDI `+55` é opcional, e o DDD precisa existir na lista de códigos nacionais do Brasil.
 
 ```js
+import { isPhone } from 'validation-br';
+
 isPhone('(21) 2345-6789'); // -> true  (fixo iniciado em 2)
 isPhone('(11) 5555-1234'); // -> true  (fixo iniciado em 5)
 isPhone('(84) 3331-1454'); // -> true
 isPhone('(11) 7555-1234'); // -> false (7 é reserva técnica para fixos)
 ```
 
-## Referência
+## Referências
 
 A faixa de dígitos de números fixos segue a regulamentação da Anatel:
 

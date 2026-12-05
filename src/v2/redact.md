@@ -62,7 +62,7 @@ Cada documento aplica uma estratégia de ofuscação pensada para preservar apen
 | [CAEPF](/v2/caepf) | `411.422.600/001-01` | `***.422.600/***-**` | Oculta os 3 primeiros dígitos, o sequencial da atividade e os 2 DVs. |
 | [CEP](/v2/cep) | `01310-100` | `01***-***` | Oculta a identificação de logradouro, mantendo os 2 primeiros dígitos da região postal. |
 | [Certidão](/v2/certidao) | `104539 01 55 2013 1 00012 021 0000123 21` | `****** ** ** 2013 * ***** *** ******* **` | Oculta cartório, acervo, serviço, livro, folha, termo e DVs, mantendo apenas o ano. |
-| [CBI / SINTER](/v2/cbi_sinter) | `A3N8Z4F-Y` | `A3***4F-*` | Oculta os 3 caracteres centrais da base e o DV, mantendo os 2 primeiros e os 2 últimos da base. |
+| [CBI / SINTER](/v2/cib) | `A3N8Z4F-Y` | `A3***4F-*` | Oculta os 3 caracteres centrais da base e o DV, mantendo os 2 primeiros e os 2 últimos da base. |
 | [Chave Pix](/v2/pix-key) | `user@example.com` | `us***r@example.com` | Delega automaticamente para `CPF`, `CNPJ`, `Email`, `Phone` ou `UUID` conforme o tipo detectado. |
 | [Pix Copia e Cola](/v2/pix-copy-paste) | `000201010212...6304FF60` | `000201010212...***...6304FF60` | Oculta o miolo do payload EMV (chave, recebedor, cidade e valor), mantendo cabeçalho e CRC. |
 | [Telefone](/v2/phone) | `(11) 91234-5678` | `+55 11 9****-**78` | Oculta 6 dígitos, mantendo DDI, DDD, dígito `9` (em celulares) e os 2 últimos dígitos. Em fixos: `+55 11 ****-**78`. |

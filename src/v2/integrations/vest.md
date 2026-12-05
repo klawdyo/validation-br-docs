@@ -8,7 +8,7 @@ description: Veja como estender o enforce do Vest com isCPF e isCNPJ da validati
 
 Valide documentos brasileiros em suítes declarativas no estilo de testes unitários com Vest.
 
-O [Vest](https://vestjs.dev/) é uma biblioteca de validação declarativa inspirada em testes unitários, muito usada em formulários React e agnóstica de framework. Basta registrar `isCPF` (ou qualquer função `isX` da `validation-br`) em `enforce.extend()` para usá-la nas suas suítes de validação.
+O [Vest](https://vestjs.dev/) é uma biblioteca de validação declarativa inspirada em testes unitários, muito usada em formulários React e agnóstica de framework. Basta registrar `isCPF` (ou `isCNPJ`, `isCEP` e as outras funções da `validation-br`) em `enforce.extend()` para usá-la nas suas suítes de validação.
 
 ## Exemplo completo com Vest
 
