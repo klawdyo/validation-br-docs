@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: Value Objects imutáveis em TypeScript — arquitetura da validation-br
+title: Value Objects imutáveis em TypeScript
 description: Entenda como a validation-br modela CPF, CNPJ, Boleto, Chave Pix e outros documentos brasileiros como Value Objects imutáveis em TypeScript com validação no construtor, .value, .mask() e .redact().
 ---
 

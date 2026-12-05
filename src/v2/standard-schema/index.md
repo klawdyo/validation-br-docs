@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: Standard Schema (v1) para documentos brasileiros — validation-br
+title: Standard Schema (v1) para documentos brasileiros
 description: Valide CPF, CNPJ alfanumérico, CEP, Boleto, Chave Pix e outros 16 documentos brasileiros com Standard Schema v1 em TanStack Form, React Hook Form, VeeValidate, tRPC e Hono, com TypeScript, Value Objects e zero dependencies.
 ---
 
