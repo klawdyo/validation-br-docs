@@ -71,7 +71,7 @@ new CPF('90625966651').mask() // -> '906.259.666-51'
 new CPF('906.259.666-51').value // -> '90625966651'
 ```
 
-## Mudanças dentro da 2.x (2.4 a 2.6)
+## Mudanças dentro da 2.x (2.4 a 2.10)
 
 Nenhuma delas remove um nome antigo. O que foi renomeado continua funcionando, marcado como depreciado.
 
@@ -80,6 +80,6 @@ Nenhuma delas remove um nome antigo. O que foi renomeado continua funcionando, m
 | 2.4 | **Formato estrito.** O formato é conferido no valor exatamente como chegou: espaço nas pontas ou separador fora do lugar tornam o valor inválido. O `value` sai sempre limpo. Vazio, curto e longo lançam `InvalidFormatException`. | Se o valor vem de um formulário, faça `trim()` antes de validar. |
 | 2.4 | **`CBISinter` virou `CIB`**, com o dígito verificador corrigido para códigos só com números. | Use `CIB` de `validation-br/cib`, `isCIB()` e `cibSchema`. |
 | 2.5 | **`isValid()`** em todas as classes: diz se o valor é válido sem lançar exceção. `Certidao.validate()` e `CarPlate.validate()` estão depreciados. | Troque `try { new CPF(v) }` por `CPF.isValid(v)` quando só precisar do booleano. |
-| 2.6 | **`generate()`** em todas as classes. `fake()` está depreciado. | Troque `CPF.fake()` por `CPF.generate()`, e o mesmo nas outras classes. |
+| 2.10 | **`generate()`** em todas as classes. `fake()` está depreciado. | Troque `CPF.fake()` por `CPF.generate()`, e o mesmo nas outras classes. |
 
 Quer continuar na 1.x por enquanto? A documentação da <a href="/v1">versão legacy está aqui</a>.

@@ -5,7 +5,7 @@
         <div class="hh-meta">
           <span class="hh-pkg">validation-br</span>
           <span class="hh-sep" aria-hidden="true">·</span>
-          <a href="/v2/install" class="hh-version">v2.6.0</a>
+          <a href="/v2/install" class="hh-version">v2.10.0</a>
           <span class="hh-sep" aria-hidden="true">·</span>
           <span class="hh-spec">TypeScript · 0 dependências</span>
         </div>
@@ -51,7 +51,7 @@
 
         <div class="hh-actions">
           <a href="/v2/install" class="hh-btn hh-btn-primary">
-            Começar na v2.6.0
+            Começar na v2.10.0
             <span aria-hidden="true">→</span>
           </a>
           <a href="#o-que-valida" class="hh-btn hh-btn-secondary">
