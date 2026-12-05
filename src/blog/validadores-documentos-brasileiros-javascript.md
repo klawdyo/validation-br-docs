@@ -141,7 +141,7 @@ CPF.fake().mask()
 CNPJ.fake({ alphanumeric: true }).mask()
 ```
 
-O Pix Copia e Cola não tem `fake()`. No caso da UF, o método é `UF.getRandom()`. Os detalhes estão na página de [dados falsos](/v2/fake).
+O Pix Copia e Cola não tem `fake()`. No caso da UF, o método é `UF.getRandom()`. Os detalhes estão na página de [geração de dados válidos](/v2/generate).
 
 ## Links
 

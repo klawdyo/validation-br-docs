@@ -11,7 +11,7 @@ export const sideBar: DefaultTheme.SidebarItem[] = [
     items: [
       { text: 'Value Objects imutáveis', link: '/v2/value-object' },
       { text: 'Ofuscação LGPD (.redact())', link: '/v2/redact' },
-      { text: 'Gerar dados (.generate())', link: '/v2/fake' },
+      { text: 'Gerador de dados válidos', link: '/v2/generate' },
       { text: 'Classe Base', link: '/v2/base' },
     ],
   },

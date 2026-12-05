@@ -2,6 +2,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/v2/fake",
+      "destination": "/v2/generate",
+      "permanent": true
+    },
+    {
       "source": "/blog/validation-br-2-2-standard-schema-redact",
       "destination": "/blog/standard-schema-documentos-brasileiros",
       "permanent": true

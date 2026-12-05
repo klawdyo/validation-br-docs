@@ -60,7 +60,7 @@ const items: Capability[] = [
   {
     title: 'Dados válidos para testes',
     details: 'Gere CPF, CNPJ, CNH, boleto e os outros documentos com <code>CPF.generate()</code>, prontos para seeds e testes automatizados.',
-    link: '/v2/fake',
+    link: '/v2/generate',
     svg: icon('<path d="M9 3h6"/><path d="M10 3v5.5L5.5 18a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 8.5V3"/><path d="M8.5 14h7"/>'),
   },
   {
