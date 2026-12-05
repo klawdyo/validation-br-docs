@@ -11,7 +11,7 @@ Gere CPF, CNPJ alfanumérico, CNH, Boleto, Chave Pix e outros documentos brasile
 Toda classe da `validation-br` tem o método estático `.generate()`. Ele devolve uma instância de [Value Object](/v2/value-object) já validada, pronta para usar sem máscara (`.value`), formatada (`.mask()`) ou ocultada (`.redact()`). Serve para *seeds* de banco de dados, *fixtures* e testes automatizados com Jest, Vitest ou Playwright.
 
 ::: tip `fake()` está depreciado
-Até a versão 2.5, o método se chamava `fake()`. Ele continua funcionando e chama o `generate()`, mas será removido em uma versão futura. Troque `X.fake()` por `X.generate()`.
+Até a versão 2.5, o método se chamava `fake()`. Ele continua funcionando e chama o `generate()`, mas será removido em uma versão futura. Troque `CPF.fake()` por `CPF.generate()`, e o mesmo nas outras classes.
 :::
 
 ## Gerando CPF e CNPJ
