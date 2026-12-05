@@ -22,7 +22,7 @@ Juntei em um lugar só os 21 validadores de documentos e formatos brasileiros da
 
 ## Como usar
 
-Os validadores seguem o mesmo padrão. A função `isX` é importada direto do pacote, e a classe vem do subcaminho do documento:
+Os validadores seguem o mesmo padrão. A função de validação, como `isCPF`, é importada direto do pacote, e a classe vem do subcaminho do documento:
 
 ```ts
 import { isRenavam } from 'validation-br'
@@ -80,7 +80,7 @@ O pacote não tem dependências de runtime e funciona com `import` e com `requir
 | --- | --- | --- | --- |
 | [Processo judicial](/v2/judicial-process) | `isJudicialProcess` | `JudicialProcess` | `judicial-process` |
 | [Protocolo federal (NUP17)](/v2/nup17) | `isNUP17` | `NUP17` | `nup17` |
-| [CIB/SINTER](/v2/cbi_sinter) | `isCBISinter` | `CBISinter` | `cbi_sinter` |
+| [CIB/SINTER](/v2/cib) | `isCBISinter` | `CBISinter` | `cbi_sinter` |
 | [Rastreamento dos Correios](/v2/postal-track-code) | `isPostalTrackCode` | `PostalTrackCode` | `postal-track-code` |
 
 ## Informações extras de algumas classes
@@ -141,7 +141,7 @@ CPF.fake().mask()
 CNPJ.fake({ alphanumeric: true }).mask()
 ```
 
-O Pix Copia e Cola não tem `fake()`. No caso da UF, o método é `UF.getRandom()`. Os detalhes estão na página de [dados falsos](/v2/fake).
+O Pix Copia e Cola não tem `fake()`. No caso da UF, o método é `UF.getRandom()`. Os detalhes estão na página de [geração de dados válidos](/v2/generate).
 
 ## Links
 

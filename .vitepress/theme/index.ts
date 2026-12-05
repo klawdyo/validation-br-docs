@@ -4,6 +4,7 @@ import { useRoute } from 'vitepress'
 import VersionBadge from '../components/VersionBadge.vue'
 import VersionRedirect from '../components/VersionRedirect.vue'
 import DocPlayground from '../../src/components/playground/DocPlayground.vue'
+import PixPlayground from '../../src/components/playground/PixPlayground.vue'
 import Callout from '../../src/components/ui/Callout.vue'
 import CodeWindow from '../../src/components/home/CodeWindow.vue'
 import HeroCode from '../../src/components/home/HeroCode.vue'
@@ -55,6 +56,7 @@ export default {
   },
   enhanceApp({ app }) {
     app.component('DocPlayground', DocPlayground)
+    app.component('PixPlayground', PixPlayground)
     app.component('Callout', Callout)
     app.component('CodeWindow', CodeWindow)
     app.component('HeroCode', HeroCode)

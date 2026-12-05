@@ -1,28 +1,38 @@
 ---
 outline: deep
-title: CNH — validação da Carteira de Habilitação
-description: Valide a CNH em JavaScript ou TypeScript, confira os dois dígitos verificadores da Carteira Nacional de Habilitação e gere exemplos para testes.
+title: Gerador de CNH e validador de CNH para testes
+description: Gere número de CNH (Carteira Nacional de Habilitação) válido para testes de desenvolvimento e valide CNH em JavaScript ou TypeScript, com os dois dígitos verificadores.
 ---
 
 # CNH
 
-Valide CNH e gere números de teste com JavaScript e TypeScript.
+Gerador de CNH para testes e validação de CNH.
 
 Use o validador de CNH para conferir os dois dígitos verificadores da Carteira Nacional de Habilitação, o gerador automático para criar exemplos em testes, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. A CNH é o documento que autoriza alguém a dirigir veículos no Brasil, emitido pelo DETRAN — o número de registro é único por condutor. É exigido em locadoras de veículos, apps de transporte e qualquer cadastro que precise confirmar que a pessoa está habilitada a dirigir.
 
 <DocPlayground
+  generate-tab-label="Gerador de CNH"
+  validate-tab-label="Validador de CNH"
+  generate-label="Gerar outra CNH"
+  generate-description="CNH gerada para testes de desenvolvimento, com formato e dígito verificador válidos."
+  validate-description="Digite uma CNH para conferir se ela é válida."
   placeholder="Digite uma CNH para validar"
   valid-label="CNH válida"
   invalid-label="CNH inválida"
-  generate-label="Gerar CNH de exemplo"
   :validate="handleValidate"
   :generate="handleGenerate"
 />
 
-## Exemplos (API)
+## Como validar e gerar CNH em JavaScript
 
 ```js
+import { isCNH } from 'validation-br';
 import { CNH } from 'validation-br/cnh';
+
+// Validar sem lançar exceção (isCNH() é o mesmo que CNH.isValid())
+isCNH('624729276-37');       // -> true
+isCNH(' 624729276-37');      // -> false (espaço na ponta)
+CNH.isValid('624729276-37'); // -> true
 
 // Criar e validar (lança se inválido)
 const cnh = new CNH('624729276-37');
@@ -31,14 +41,15 @@ cnh.toString(); // -> '62472927637'
 cnh.mask();      // -> '624729276-37'
 
 // Gerar uma CNH de exemplo válida
-const exemplo = CNH.fake();
-exemplo.toString();
+const newCnh = CNH.generate(); // instância com uma CNH aleatória válida
+newCnh.value;  // ex.: '09638903494'
+newCnh.mask(); // ex.: '096389034-94'
 
 // Calcular checksum a partir dos 9 primeiros dígitos
 CNH.checksum('624729276'); // -> '37'
 ```
 
-## Como o cálculo é feito
+## Como o dígito verificador da CNH é calculado
 
 A CNH tem 11 caracteres: os 9 primeiros formam o número sequencial e os
 2 últimos são os dígitos verificadores (DV1 e DV2), calculados a partir
@@ -59,16 +70,11 @@ sequência crescente.
 import { CNH } from 'validation-br-v2/cnh'
 
 function handleValidate(value: string) {
-  try {
-    new CNH(value)
-    return true
-  } catch {
-    return false
-  }
+  return CNH.isValid(value)
 }
 
 function handleGenerate(withMask: boolean) {
-  const fake = CNH.fake()
-  return withMask ? fake.mask() : fake.toString()
+  const gerado = CNH.generate()
+  return withMask ? gerado.mask() : gerado.toString()
 }
 </script>

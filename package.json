@@ -14,7 +14,8 @@
     "docs:preview": "vitepress preview"
   },
   "dependencies": {
+    "qrcode": "^1.5.4",
     "validation-br": "^1.6.5",
-    "validation-br-v2": "npm:validation-br@^2.0.0"
+    "validation-br-v2": "npm:validation-br@2.10.0"
   }
 }

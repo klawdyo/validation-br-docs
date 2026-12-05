@@ -1,6 +1,6 @@
 ---
 outline: deep
-title: Integrações com bibliotecas de validação — validation-br
+title: Exemplos de integração com bibliotecas de validação
 description: Veja como integrar a validation-br com Zod, Valibot, ArkType, TypeBox, AJV, Superstruct, Effect Schema, VineJS, TanStack Form, Vest, VeeValidate, Joi, Yup, Class-Validator, Indicative e Vuelidate.
 ---
 
@@ -11,7 +11,7 @@ Pluge os validadores de documentos brasileiros da `validation-br` na biblioteca 
 A `validation-br` foi pensada para funcionar em harmonia com qualquer ferramenta do ecossistema JavaScript e TypeScript. Você pode integrá-la de três formas:
 
 1. **Standard Schema v1 (sem *adapters*):** bibliotecas e frameworks compatíveis com [Standard Schema v1](/v2/standard-schema) — como **TanStack Form**, **React Hook Form**, **VeeValidate**, **tRPC** e **Hono** — consomem diretamente `cpfSchema()`, `cnpjSchema()` e os demais 19 schemas de `validation-br/standard-schema`.
-2. **Predicados booleanos (`isX`):** qualquer biblioteca que aceite uma função customizada (`refine`, `check`, `addFormat`, `test`, `custom`) pode usar `isCPF`, `isCNPJ`, `isBoleto`, etc. diretamente.
+2. **Funções booleanas (`isCPF`, `isCNPJ` e as demais):** qualquer biblioteca que aceite uma função customizada (`refine`, `check`, `addFormat`, `test`, `custom`) pode usar `isCPF`, `isCNPJ`, `isBoleto`, etc. diretamente.
 3. **Transformação para Value Object:** em validadores com suporte a transformação/coerção (Zod, Valibot, ArkType, TypeBox, Superstruct, Effect Schema, VineJS), você pode validar com `isCPF` e converter a saída diretamente para uma instância de [Value Object](/v2/value-object) (`new CPF(value)`), ganhando `.value`, `.mask()` e [`.redact()`](/v2/redact) já tipados.
 
 ## Todas as 16 integrações documentadas

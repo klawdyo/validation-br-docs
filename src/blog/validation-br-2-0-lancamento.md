@@ -26,7 +26,7 @@ npm install validation-br@2.0.0
 
 ## isCPF e as outras funções continuam iguais
 
-As funções `isX` importadas direto do pacote, como `isCPF` e `isCNPJ`, continuam funcionando como antes. O que muda são os submódulos, como `validation-br/cpf`, que agora exportam uma classe.
+As funções importadas direto do pacote, como `isCPF` e `isCNPJ`, continuam funcionando como antes. O que muda são os submódulos, como `validation-br/cpf`, que agora exportam uma classe.
 
 ```ts
 import { isCPF, isCNPJ } from 'validation-br'
@@ -60,12 +60,12 @@ Para trabalhar com outro número, crie outra instância.
 | [`CAEPF`](/v2/caepf) | Cadastro de Atividade Econômica da Pessoa Física |
 | [`CEP`](/v2/cep) | CEP, com a UF correspondente |
 | [`Certidao`](/v2/certidao) | Matrícula de certidão no padrão do CNJ |
-| [`CBISinter`](/v2/cbi_sinter) | Código Imobiliário Brasileiro |
+| [`CBISinter`](/v2/cib) | Código Imobiliário Brasileiro |
 | [`UF`](/v2/uf) | Unidades federativas |
 | [`PixKey`](/v2/pix-key) | Chave Pix, com detecção do tipo |
 | [`PixCopyPaste`](/v2/pix-copy-paste) | Pix Copia e Cola, com estrutura e CRC16 |
 
-Todos têm o atalho `isX` no pacote principal:
+Todos têm uma função de validação no pacote principal, como `isCAEPF` e `isCEP`:
 
 ```ts
 import { isCAEPF, isCEP, isCertidao, isCBISinter, isUF } from 'validation-br'

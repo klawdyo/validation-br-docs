@@ -1,28 +1,38 @@
 ---
 outline: deep
-title: CAEPF — cadastro de atividade econômica
-description: Valide o CAEPF em JavaScript ou TypeScript, o cadastro de atividade econômica de pessoa física sem CNPJ, com cálculo dos dígitos verificadores.
+title: Gerador de CAEPF e validador de CAEPF
+description: Gere CAEPF válido para testes e valide o Cadastro de Atividade Econômica da Pessoa Física em JavaScript ou TypeScript, com cálculo dos dígitos verificadores.
 ---
 
 # CAEPF
 
-Valide CAEPF com JavaScript e TypeScript.
+Gerador de CAEPF para testes e validação de CAEPF.
 
 Use o validador de CAEPF para conferir o cálculo dos dígitos verificadores do cadastro de atividade econômica de pessoa física, e veja a implementação completa em JavaScript, TypeScript e Node.js com a validation-br. CAEPF identifica, perante a Receita Federal, uma atividade econômica exercida por uma pessoa física que não tem CNPJ — o caso mais comum é produtor rural e segurado especial (quem trabalha em regime de economia familiar na agricultura, sem ser empregado nem ter empresa constituída). Substituiu o antigo cadastro CEI da Receita/INSS. É usado em declarações à Receita Federal, GFIP/eSocial e outros sistemas que precisam identificar a atividade rural separadamente do CPF da pessoa.
 
 <DocPlayground
+  generate-tab-label="Gerador de CAEPF"
+  validate-tab-label="Validador de CAEPF"
+  generate-label="Gerar outro CAEPF"
+  generate-description="CAEPF gerado para testes de desenvolvimento, com formato e dígito verificador válidos."
+  validate-description="Digite um CAEPF para conferir se ele é válido."
   placeholder="Digite um CAEPF para validar"
   valid-label="CAEPF válido"
   invalid-label="CAEPF inválido"
-  generate-label="Gerar CAEPF de exemplo"
   :validate="handleValidate"
   :generate="handleGenerate"
 />
 
-## Exemplos (API)
+## Como validar e gerar CAEPF em JavaScript
 
 ```js
+import { isCAEPF } from 'validation-br';
 import { CAEPF } from 'validation-br/caepf';
+
+// Validar sem lançar exceção (isCAEPF() é o mesmo que CAEPF.isValid())
+isCAEPF('411.422.600/001-01');       // -> true
+isCAEPF(' 411.422.600/001-01');      // -> false (espaço na ponta)
+CAEPF.isValid('411.422.600/001-01'); // -> true
 
 // Criar e validar (lança se inválido)
 const caepf = new CAEPF('411.422.600/001-01');
@@ -31,14 +41,15 @@ caepf.toString(); // -> '41142260000101'
 caepf.mask();      // -> '411.422.600/001-01'
 
 // Gerar um CAEPF de exemplo válido
-const exemplo = CAEPF.fake();
-exemplo.toString();
+const newCaepf = CAEPF.generate(); // instância com um CAEPF aleatório válido
+newCaepf.value;  // ex.: '02795310572905'
+newCaepf.mask(); // ex.: '027.953.105/729-05'
 
 // Calcular o DV a partir dos 12 primeiros dígitos (base do CPF + número de ordem)
 CAEPF.checksum('411422600001'); // -> '01'
 ```
 
-## Como o cálculo é feito
+## Como o dígito verificador do CAEPF é calculado
 
 O CAEPF tem 14 caracteres, no formato `000.000.000/000-00`: os 9
 primeiros são a base do CPF do titular (sem os 2 dígitos verificadores
@@ -59,16 +70,11 @@ ultrapassarem 99, subtraem 100.
 import { CAEPF } from 'validation-br-v2/caepf'
 
 function handleValidate(value: string) {
-  try {
-    new CAEPF(value)
-    return true
-  } catch {
-    return false
-  }
+  return CAEPF.isValid(value)
 }
 
 function handleGenerate(withMask: boolean) {
-  const fake = CAEPF.fake()
-  return withMask ? fake.mask() : fake.toString()
+  const gerado = CAEPF.generate()
+  return withMask ? gerado.mask() : gerado.toString()
 }
 </script>

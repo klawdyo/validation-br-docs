@@ -1,5 +1,5 @@
 export enum Versions {
-  current = '2.2.0 (current)',
+  current = '2.10.0 (current)',
   legacy = '1.6.4 (legacy)',
 }
 

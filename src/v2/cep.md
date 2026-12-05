@@ -1,12 +1,12 @@
 ---
 outline: deep
-title: CEP — validação de código postal por UF
-description: Valide CEP em JavaScript ou TypeScript, descubra a UF pela faixa numérica e gere CEPs de exemplo para testes em Node.js ou no navegador.
+title: Gerador de CEP e validador de CEP por UF
+description: Gere CEP válido para testes, de qualquer estado ou de uma UF específica, e valide CEP em JavaScript ou TypeScript, descobrindo a UF pela faixa numérica.
 ---
 
 # CEP
 
-Valide CEP e descubra a UF pela faixa numérica com JavaScript e TypeScript.
+Gerador de CEP para testes e validação de CEP.
 
 Use o validador de CEP para conferir o formato do código postal, a função que identifica a UF pela faixa numérica, e gere CEPs de exemplo para testes em Node.js ou no navegador com a validation-br. CEP identifica uma área de entrega dos Correios — uma cidade, um bairro ou até um endereço específico, dependendo da faixa. É um dos campos mais comuns em formulários de cadastro, checkout de e-commerce e sistemas de logística no Brasil.
 
@@ -20,24 +20,31 @@ Use o validador de CEP para conferir o formato do código postal, a função que
 </Callout>
 
 <DocPlayground
+  generate-tab-label="Gerador de CEP"
+  validate-tab-label="Validador de CEP"
+  generate-label="Gerar outro CEP"
+  generate-description="CEP gerado para testes de desenvolvimento, dentro da faixa de um estado."
+  validate-description="Digite um CEP para conferir se ele é válido."
+  secondary-option-label="Somente CEP de São Paulo"
+  secondary-option-description="Gera um CEP dentro das faixas de SP."
   placeholder="Digite um CEP para validar"
   valid-label="CEP válido"
   invalid-label="CEP inválido"
-  generate-label="Gerar CEP de exemplo"
-  secondary-option-label="Só de SP"
   :validate="handleValidate"
   :generate="handleGenerate"
 />
 
-## Exemplos (API)
+## Como validar e gerar CEP em JavaScript
 
 ```js
 import { isCEP } from 'validation-br';
 import { CEP } from 'validation-br/cep';
 import { UF } from 'validation-br/uf';
 
-// Modo rápido
-isCEP('01001-000'); // -> true
+// Validar sem lançar exceção (isCEP() é o mesmo que CEP.isValid())
+isCEP('01001-000');       // -> true
+isCEP(' 01001-000');      // -> false (espaço na ponta)
+CEP.isValid('01001-000'); // -> true
 
 // Criar e validar (lança se inválido)
 const cep = new CEP('01001-000');
@@ -53,8 +60,11 @@ new CEP('01001-000', { uf: UF.RJ }); // lança: não é do RJ
 CEP.getUFByCEP('59066-090').value; // -> 'RN'
 
 // Gerar um CEP de exemplo (qualquer UF, ou de uma UF específica)
-CEP.fake();
-CEP.fake({ uf: UF.RN });
+const newCep = CEP.generate(); // qualquer UF
+newCep.mask(); // ex.: '75835-033'
+
+const newCepRN = CEP.generate({ uf: UF.RN }); // só do RN
+newCepRN.mask(); // ex.: '59007-998'
 
 // Sortear um CEP válido dentro da faixa de uma UF
 CEP.getRandomByUF(UF.RN);
@@ -65,7 +75,7 @@ CEP.getRangesByUF(UF.AM); // -> duas faixas, o Amazonas não é contínuo
 
 > `CEP.checksum()` lança `NoChecksumException` — CEP não tem dígito verificador.
 
-## Como funciona a faixa por UF
+## Faixas de CEP por estado (UF)
 
 Os 2 primeiros dígitos do CEP indicam a faixa e, na prática, quase
 sempre bastam para saber a UF: cada estado ocupa um bloco de prefixos
@@ -82,16 +92,11 @@ import { CEP } from 'validation-br-v2/cep'
 import { UF } from 'validation-br-v2/uf'
 
 function handleValidate(value: string) {
-  try {
-    new CEP(value)
-    return true
-  } catch {
-    return false
-  }
+  return CEP.isValid(value)
 }
 
 function handleGenerate(withMask: boolean, onlySP: boolean) {
-  const fake = onlySP ? CEP.fake({ uf: UF.SP }) : CEP.fake()
-  return withMask ? fake.mask() : fake.toString()
+  const gerado = onlySP ? CEP.generate({ uf: UF.SP }) : CEP.generate()
+  return withMask ? gerado.mask() : gerado.toString()
 }
 </script>

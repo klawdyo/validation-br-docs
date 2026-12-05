@@ -11,7 +11,7 @@ export const sideBar: DefaultTheme.SidebarItem[] = [
     items: [
       { text: 'Value Objects imutáveis', link: '/v2/value-object' },
       { text: 'Ofuscação LGPD (.redact())', link: '/v2/redact' },
-      { text: 'Dados fake (.fake())', link: '/v2/fake' },
+      { text: 'Gerador de dados válidos', link: '/v2/generate' },
       { text: 'Classe Base', link: '/v2/base' },
     ],
   },
@@ -22,7 +22,7 @@ export const sideBar: DefaultTheme.SidebarItem[] = [
       { text: 'CPF', link: '/v2/cpf' },
       { text: 'CNPJ', link: '/v2/cnpj' },
       { text: 'CNH', link: '/v2/cnh' },
-      { text: 'Placa (CarPlate)', link: '/v2/carplate' },
+      { text: 'Placas de Carro', link: '/v2/carplate' },
       { text: 'PIS / PASEP', link: '/v2/pis-pasep' },
       { text: 'NUP17', link: '/v2/nup17' },
       { text: 'Processo Judicial', link: '/v2/judicial-process' },
@@ -33,9 +33,9 @@ export const sideBar: DefaultTheme.SidebarItem[] = [
       { text: 'CAEPF', link: '/v2/caepf' },
       { text: 'CEP', link: '/v2/cep' },
       { text: 'Certidão', link: '/v2/certidao' },
-      { text: 'CBI Sinter', link: '/v2/cbi_sinter' },
+      { text: 'CIB', link: '/v2/cib' },
       { text: 'Chave Pix', link: '/v2/pix-key' },
-      { text: 'Pix Copia e Cola', link: '/v2/pix-copy-paste' },
+      { text: 'Pix', link: '/v2/pix' },
     ],
   },
 
@@ -50,9 +50,9 @@ export const sideBar: DefaultTheme.SidebarItem[] = [
   },
 
   {
-    text: 'Integrações',
+    text: 'Exemplos de integração',
     items: [
-      { text: 'Todas as integrações', link: '/v2/integrations' },
+      { text: 'Todos os exemplos', link: '/v2/integrations' },
       { text: 'Zod', link: '/v2/integrations/zod' },
       { text: 'Valibot', link: '/v2/integrations/valibot' },
       { text: 'ArkType', link: '/v2/integrations/arktype' },
