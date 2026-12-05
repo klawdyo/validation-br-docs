@@ -7,6 +7,11 @@
       "permanent": true
     },
     {
+      "source": "/v2/cbi_sinter",
+      "destination": "/v2/cib",
+      "permanent": true
+    },
+    {
       "source": "/v2",
       "destination": "/v2/install",
       "permanent": true
